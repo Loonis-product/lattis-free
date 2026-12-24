@@ -13,6 +13,8 @@ Fonts and scripts keep their own licenses:
 - lottie-web: MIT License, loaded from cdnjs.
 - normalize.css: MIT License.
 
+The logos of AI tools and design tools on the full template page belong to their owners. Delete them with that page.
+
 The full Lattis template has a separate license.
 
 The files come as they are, without warranty.
