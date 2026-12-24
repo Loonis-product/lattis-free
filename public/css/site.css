@@ -29,5 +29,11 @@ html:not(.lx-ix) [class*="_card"]:hover img:not([class*="icon"]) { transform: sc
 /* a short page is dark down to the bottom in dark mode */
 .page-wrapper { min-height: 100vh; }
 /* the company name as text, when there is no logo yet: <div class="name-logo">Name</div> */
+/* the free version card in the Pages menu */
+.nav_free { display: flex; flex: 0 0 232px; flex-direction: column; align-items: flex-start; align-self: stretch; padding: 1.125rem; border-radius: 1rem; background: var(--role-page); }
+.nav_free-title { color: var(--role-ink); font-size: 1rem; font-weight: 500; line-height: 1.35; }
+.nav_free-text { margin: 0.5rem 0 1.25rem; color: var(--role-ink-muted); font-size: 0.875rem; line-height: 1.55; }
+.nav_free .button { margin-top: auto; }
+@media (max-width: 991px) { .nav_free { flex: 0 0 100%; } }
 .name-logo { color: var(--role-ink); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 500; line-height: 25px; white-space: nowrap; }
 .footer_input:focus-visible { outline: 0.125rem solid var(--focus-ring); outline-offset: 0.125rem; }

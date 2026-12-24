@@ -4,36 +4,118 @@
 import Base from '../layouts/Base.astro';
 
 const link = 'https://loonis.co/templates/lattis?utm_source=github&utm_medium=free-demo&utm_campaign=lattis';
-const pages = [
-  ['home', 'Home'], ['product', 'Product'], ['pricing', 'Pricing'], ['docs', 'Docs'], ['security', 'Security'],
-  ['customers', 'Customers'], ['integrations', 'Integrations'], ['changelog', 'Changelog'], ['demo', 'Book a demo'],
-  ['careers', 'Careers'], ['job', 'Job opening'], ['about', 'About'], ['blog', 'Blog'], ['contact', 'Contact'],
+const demo = 'https://demo-lattis.loonis.app/';
+const groups = [
+  ['Home', '3 layouts', [['home', 'Three pictures first', '/'], ['home-2', 'Full-width video first', 'home-2'], ['home-3', 'Dashboard first', 'home-3']]],
+  ['Product', '3 layouts', [['product-1', 'One big diagram', 'product-1'], ['product-2', 'Product screens', 'product-2'], ['product-3', 'Scores and charts', 'product-3']]],
+  ['Platform', '5 pages', [['pricing', 'Pricing', 'pricing'], ['docs', 'Docs', 'docs'], ['security', 'Security', 'security'], ['integrations', 'Integrations', 'integrations'], ['changelog', 'Changelog', 'product-changelog']]],
+  ['Company', '5 pages', [['customers', 'Customers', 'customers'], ['about', 'About', 'about'], ['careers', 'Careers', 'careers'], ['job', 'Job opening', 'job'], ['blog', 'Blog', 'blog']]],
+  ['Contact', '3 layouts and a demo form', [['contact-1', 'Talk to sales', 'contact-1'], ['contact-2', 'Help topics', 'contact-2'], ['contact-3', 'Short form', 'contact-3'], ['demo', 'Book a demo', 'book-a-demo']]],
+];
+const rows = [
+  ['Pages', '1', '14'],
+  ['Home page layouts', '1', '3'],
+  ['Product page layouts', '', '3'],
+  ['Contact page layouts', '', '3'],
+  ['Light and dark mode', 'yes', 'yes'],
+  ['Color themes', '1', '6'],
+  ['Files for AI tools', 'Short guide', 'Step-by-step guide'],
+  ['Figma file', '', 'yes'],
 ];
 ---
-<Base title="The full Lattis template" description="This free version is the home page of Lattis. See the other pages of the full template." page="full-template">
-  <section class="full">
+<Base title="The full Lattis template" description="You have the free home page of Lattis. See the other pages, layouts and themes of the full template." page="full-template" strip={false}>
+  <section class="ft-top">
     <div class="padding-global">
       <div class="container-default">
-        <div class="full_head">
-          <h1 class="heading-style-h2">This page is part of <span class="heading-accent">the full template.</span></h1>
-          <p class="text-size-large">The free version of Lattis is the home page. The full version has 14 pages, 3 home page layouts, 3 product page layouts and 6 color themes. It was designed by people at Loonis, and you can edit it with your AI tool.</p>
-          <div class="button-group">
+        <div class="ft-top_head">
+          <p class="ft-label">You are on the free version</p>
+          <h1 class="heading-style-h2">The full template for <span class="heading-accent">AI platforms.</span></h1>
+          <p class="text-size-large">14 pages, 3 home page layouts and 6 color themes. Products, docs, security and customer stories are already designed. You add your own words.</p>
+          <div class="button-group ft-center">
             <a href={link} class="button w-button" data-full-link>Get the full template, $89</a>
-            <a href="/" class="button is-secondary w-button">Back to the home page</a>
+            <a href="#pages" class="button is-secondary w-button">See all the pages</a>
           </div>
         </div>
-        <ul class="full_grid">
-          {pages.map(([file, name], i) => (
-            <li>
-              <img src={`/images/full-template/${file}.webp`} alt={`${name} page of the full Lattis template`} width="960" height="667" loading={i < 2 ? 'eager' : 'lazy'} />
-              <h2>{name}{file === 'home' && <span>In this free version</span>}</h2>
-            </li>
-          ))}
-        </ul>
-        <div class="full_end">
-          <h2 class="heading-style-section">All 14 pages, <span class="heading-accent">one price.</span></h2>
-          <p class="text-size-large">$89 once, for one website.</p>
-          <div class="button-group"><a href={link} class="button w-button" data-full-link>See it on loonis.co</a></div>
+        <div class="ft-top_pair">
+          <div class="ft-panel"><img src="/images/full-template/home-light.webp" alt="Lattis home page in light mode" width="900" height="938" /></div>
+          <div class="ft-panel is-night"><img src="/images/full-template/home-dark.webp" alt="Lattis home page in dark mode" width="900" height="938" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ft-block" id="pages">
+    <div class="padding-global">
+      <div class="container-default">
+        <div class="ft-intro">
+          <h2 class="heading-style-section">Every page, <span class="heading-accent">open to look around.</span></h2>
+          <p>Click a page to open it in the live demo of the full template.</p>
+        </div>
+        {groups.map(([name, note, pages]) => (
+          <div class="ft-group">
+            <div class="ft-group_name"><h3>{name}</h3><p>{note}</p></div>
+            <ul>
+              {pages.map(([file, title, to]) => (
+                <li>
+                  <a href={to === '/' ? '/' : demo + to} target={to === '/' ? undefined : '_blank'} rel={to === '/' ? undefined : 'noopener'} class="ft-page">
+                    <span class="ft-page_picture"><img src={`/images/full-template/${file}.webp`} alt="" width="960" height="667" loading="lazy" /><span class="ft-page_open" aria-hidden="true">{to === '/' ? 'Open' : 'View live ↗'}</span></span>
+                    <span class="ft-page_name">{title}{to === '/' ? <em>Free</em> : <span class="ft-hidden"> (opens the live demo in a new tab)</span>}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ft-block">
+    <div class="padding-global">
+      <div class="container-default">
+        <div class="ft-card">
+          <div>
+            <h2 class="heading-style-section">What you have now, <span class="heading-accent">and what you get.</span></h2>
+            <p>$89 once, for one website.</p>
+            <div class="button-group"><a href={link} class="button w-button" data-full-link>Get the full template</a></div>
+          </div>
+          <table>
+            <thead><tr><th scope="col"><span class="ft-hidden">What</span></th><th scope="col">This free version</th><th scope="col">Full template</th></tr></thead>
+            <tbody>
+              {rows.map(([what, a, b]) => (
+                <tr>
+                  <th scope="row">{what}</th>
+                  {[a, b].map((v) => <td>{v === 'yes' ? <><span class="ft-tick" aria-hidden="true">✓</span><span class="ft-hidden">Yes</span></> : v || <><span class="ft-no" aria-hidden="true"></span><span class="ft-hidden">No</span></>}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ft-block is-last">
+    <div class="padding-global">
+      <div class="container-default">
+        <div class="ft-end">
+          <div class="ft-end_main theme-dark">
+            <p class="ft-label">The full template</p>
+            <h2 class="heading-style-section">Keep this home page. Add the other thirteen.</h2>
+            <p>$89 once, for one website. No subscription. It was designed by people at Loonis, and you can edit it with Claude Code, Cursor, Codex and other AI tools.</p>
+            <div class="button-group">
+              <a href={link} class="button w-button" data-full-link>Get the full template</a>
+              <a href={demo} target="_blank" rel="noopener" class="button is-secondary w-button">Open the live demo</a>
+            </div>
+          </div>
+          <div class="ft-end_side">
+            <img src="/images/cta.webp" alt="" width="2000" height="848" loading="lazy" />
+            <div class="ft-end_free">
+              <h3>One page is enough?</h3>
+              <p>It is yours to use, also for client websites. Open the folder in your AI tool and write: "Change this to my company."</p>
+              <a href="/" class="button is-secondary is-small w-button">Back to the home page</a>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -53,15 +135,75 @@ const pages = [
 </script>
 
 <style>
-  .full { padding: 10rem 0 7rem; }
-  .full_head { max-width: 46rem; }
-  .full_head p, .full_end p { margin: 1.25rem 0 2rem; color: var(--role-ink-muted); }
-  .full_grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; margin: 5rem 0; padding: 0; list-style: none; }
-  .full_grid img { display: block; width: 100%; height: auto; border: 1px solid var(--role-line); border-radius: 1.5rem; }
-  .full_grid h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin: 1rem 0 0; font-family: var(--font-body); font-size: 1rem; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--role-ink); }
-  .full_grid span { color: var(--role-ink-soft); font-weight: 400; }
-  @media (max-width: 767px) {
-    .full { padding: 7rem 0 4rem; }
-    .full_grid { grid-template-columns: minmax(0, 1fr); margin: 3.5rem 0; }
+  .ft-top { padding: 9.5rem 0 0; }
+  .ft-top_head { max-width: 50rem; margin: 0 auto; text-align: center; }
+  .ft-top_head h1 { margin: 1.5rem 0 0; }
+  .ft-top_head h1 .heading-accent { display: block; }
+  .ft-top_head .text-size-large { max-width: 38rem; margin: 1.5rem auto 2rem; text-wrap: balance; color: var(--role-ink-muted); }
+  .ft-center { justify-content: center; }
+  .ft-label { display: inline-block; margin: 0; padding: 0.4rem 0.8rem; border-radius: 99rem; background: var(--role-surface-2); font-family: var(--font-label); font-size: 0.75rem; line-height: 1.4; color: var(--role-ink-muted); }
+  .ft-top_pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 4.5rem; }
+  .ft-panel { height: 34rem; padding: 2rem 2rem 0; border-radius: 1.5rem; background: var(--role-surface-2); overflow: hidden; }
+  .ft-panel img { display: block; width: 100%; height: auto; border-radius: 1rem 1rem 0 0; box-shadow: 0 1rem 3rem rgb(0 0 0 / 12%); }
+  .ft-block { padding: 8rem 0 0; scroll-margin-top: 1rem; }
+  .ft-block.is-last { padding-bottom: 8rem; }
+  .ft-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: 3rem; }
+  .ft-intro h2 { margin: 0; }
+  .ft-intro p { max-width: 22rem; margin: 0; color: var(--role-ink-muted); }
+  .ft-group { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2rem; padding: 2rem 0 2.5rem; border-top: 1px solid var(--role-line); }
+  .ft-group_name h3 { margin: 0; font-family: var(--font-heading); font-size: 1.125rem; font-weight: 500; line-height: 1.35; color: var(--role-ink); }
+  .ft-group_name p { margin: 0.35rem 0 0; font-size: 0.875rem; line-height: 1.4; color: var(--role-ink-soft); }
+  .ft-group ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .ft-page { display: block; color: var(--role-ink); text-decoration: none; }
+  .ft-page_picture { position: relative; display: block; border: 1px solid var(--role-line); border-radius: 1rem; overflow: hidden; }
+  .ft-page_picture img { display: block; width: 100%; height: auto; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .ft-page_open { position: absolute; right: 0.75rem; bottom: 0.75rem; padding: 0.45rem 0.85rem; border-radius: 99rem; background: #111114; color: #fff; font-size: 0.8125rem; font-weight: 500; line-height: 1.3; opacity: 0; transform: translateY(0.4rem); transition: opacity 0.2s, transform 0.3s; }
+  .ft-page:hover img, .ft-page:focus-visible img { transform: scale(1.04); }
+  .ft-page:hover .ft-page_open, .ft-page:focus-visible .ft-page_open { opacity: 1; transform: none; }
+  .ft-page:hover .ft-page_name { color: var(--role-accent); }
+  .ft-page_name { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.4; }
+  .ft-page_name em { flex: none; align-self: flex-start; padding: 0 0.6rem; border-radius: 99rem; background: var(--role-accent-soft); color: var(--role-accent-deep); font-size: 0.8125rem; font-style: normal; line-height: 1.65; }
+  .ft-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ft-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; padding: 4rem; border-radius: 1.5rem; background: var(--role-surface-2); }
+  .ft-card h2 { margin: 0; }
+  .ft-card h2 .heading-accent { display: block; }
+  .ft-card p { margin: 1.25rem 0 1.5rem; color: var(--role-ink-muted); }
+  .ft-card table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
+  .ft-card th, .ft-card td { padding: 0.85rem 0.5rem; border-bottom: 1px solid var(--role-line); text-align: left; font-weight: 400; color: var(--role-ink-muted); }
+  .ft-card th[scope='row'], .ft-card td:last-child, .ft-card th:last-child { color: var(--role-ink); }
+  .ft-card td:last-child, .ft-card thead th { font-weight: 500; }
+  .ft-card th:first-child { padding-left: 0; }
+  .ft-tick { color: var(--role-accent); font-weight: 600; }
+  .ft-no { display: inline-block; width: 0.75rem; height: 1px; background: var(--role-ink-soft); vertical-align: middle; }
+  .ft-end { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .ft-end_main { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 34rem; padding: 3.5rem; border-radius: 1.5rem; background: var(--role-page); }
+  .ft-end_main h2 { margin: 1.5rem 0 1rem; }
+  .ft-end_main p:not(.ft-label) { max-width: 30rem; margin: 0 0 2rem; color: var(--role-ink-muted); }
+  .ft-end_side { display: grid; grid-template-rows: 1fr auto; gap: 1.25rem; min-width: 0; }
+  .ft-end_side > img { width: 100%; height: 100%; min-height: 14rem; max-height: 21rem; object-fit: cover; border-radius: 1.5rem; }
+  .ft-end_free { padding: 2rem; border-radius: 1.5rem; background: var(--role-surface-2); }
+  .ft-end_free h3 { margin: 0; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 500; line-height: 1.3; color: var(--role-ink); }
+  .ft-end_free p { margin: 0.6rem 0 1.25rem; font-size: 0.9375rem; line-height: 1.5; color: var(--role-ink-muted); }
+  .ft-end_free .button { width: fit-content; }
+  @media (hover: none) { .ft-page_open { opacity: 1; transform: none; } }
+  @media (max-width: 991px) {
+    .ft-group { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+    .ft-card { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding: 2.5rem; }
+    .ft-end { grid-template-columns: minmax(0, 1fr); }
+    .ft-end_main { min-height: 0; }
   }
+  @media (max-width: 767px) {
+    .ft-top { padding-top: 7rem; }
+    .ft-top_pair { gap: 0.75rem; margin-top: 3rem; }
+    .ft-panel { height: 13rem; padding: 0.75rem 0.75rem 0; border-radius: 1rem; }
+    .ft-panel img { border-radius: 0.5rem 0.5rem 0 0; }
+    .ft-block { padding-top: 5rem; }
+    .ft-block.is-last { padding-bottom: 5rem; }
+    .ft-group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
+    .ft-page_open { display: none; }
+    .ft-card { padding: 1.75rem 1.25rem; }
+    .ft-card table { font-size: 0.875rem; }
+    .ft-end_main { padding: 2.25rem 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ft-page_picture img, .ft-page_open { transition: none; } }
 </style>

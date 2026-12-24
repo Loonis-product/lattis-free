@@ -178,34 +178,6 @@
     });
   });
 
-  /* ---------- Questions and answers ---------- */
-  $$('[animate="accordion"], .faq-item, .faq_accordion, [class*="accordion_item"]').forEach(function (item) {
-    if (item.matches('[data-lx-ix3-drives]') || item.querySelector('[data-lx-ix3-drives]')) return;
-    if (item.querySelector('.w-dropdown')) return;
-    var wid = item.getAttribute('data-w-id');
-    if (wid && window.lxIx && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && window.lxIx.events.some(function (ev) { return ev.el === wid && ev.type === 'MOUSE_CLICK'; })) return;
-    var q = item.querySelector('[data-interaction="faq-toggle"], [class*="_question"]');
-    var a = item.querySelector('[data-interaction="faq-answer"], [class*="_answer"]:not([class*="_answer-"])');
-    if (!q || !a) return;
-    var icon = q.querySelector('[class*="_icon"], [class*="_toggle"], [class*="_action"]');
-    var open = false;
-    a.style.overflow = 'hidden';
-    if (!item.classList.contains('lx-open')) a.style.height = '0px';
-    q.addEventListener('click', function (e) {
-      e.preventDefault();
-      open = !open;
-      item.classList.toggle('lx-open', open);
-      q.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) {
-        a.style.display = 'block';
-        if (window.gsap) gsap.fromTo(a, { height: 0 }, { height: 'auto', duration: 0.45, ease: 'power3.out' }); else a.style.height = 'auto';
-      } else if (window.gsap) {
-        gsap.to(a, { height: 0, duration: 0.35, ease: 'power3.out' });
-      } else { a.style.height = '0px'; }
-      if (icon) icon.style.transition = 'transform .3s', icon.style.transform = open ? 'rotate(45deg)' : '';
-    });
-  });
-
   /* ---------- Lottie animations ---------- */
   var lotties = $$('[data-animation-type="lottie"]');
   if (lotties.length) {
@@ -432,6 +404,26 @@
     }).observe(document.body);
   }
 })();
+
+/* ---------- Questions and answers: the height, the text and the plus move together ---------- */
+document.querySelectorAll('.faq-item').forEach(function (item) {
+  var button = item.querySelector('.faq-item_button'), answer = item.querySelector('.faq-item_answer'), text = answer.firstElementChild, icon = item.querySelector('.faq-item_toggle');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap;
+  var open = getComputedStyle(answer).display !== 'none';
+  answer.style.display = 'block';
+  function set(first) {
+    var time = still || first ? 0 : open ? 0.45 : 0.35;
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    item.classList.toggle('lx-open', open);
+    if (open) answer.style.visibility = 'visible';
+    if (!window.gsap) { answer.style.height = open ? 'auto' : '0px'; answer.style.visibility = open ? 'visible' : 'hidden'; icon.style.transform = open ? 'rotate(45deg)' : 'none'; return; }
+    gsap.to(answer, { height: open ? 'auto' : 0, autoAlpha: open ? 1 : 0, duration: time, ease: 'power3.inOut', overwrite: true });
+    gsap.to(text, { y: open ? 0 : -8, duration: time, ease: 'power3.out', overwrite: true });
+    gsap.to(icon, { rotate: open ? 45 : 0, duration: time, ease: 'power3.inOut', overwrite: true });
+  }
+  set(true);
+  button.addEventListener('click', function () { open = !open; set(false); });
+});
 
 /* ---------- Rows that scroll sideways on a phone can be reached with the keyboard ---------- */
 (function () {

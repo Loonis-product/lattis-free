@@ -31,6 +31,7 @@ You need [Node.js](https://nodejs.org) 22.23.4 or newer.
 - All names, numbers, quotes and customers on the page are samples. Replace them before you publish.
 - The email form sends nothing yet, and says so. Add your form address to `formEndpoint` in `src/site.config.json`. Formspree, Getform and Basin work.
 - Links to pages that this version does not have lead to `/full-template`. Point them to your own pages, then delete that page.
+- The label in the corner, the strip above the footer and the "Pages" menu show what the full template has. Remove them before you publish: `AGENTS.md`, step 8, says where they are.
 - To change the brand color everywhere, also in the pictures, run `npm run recolor -- "#0b6e4f"` with your own color.
 
 ## The full template

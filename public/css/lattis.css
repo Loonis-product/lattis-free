@@ -962,6 +962,84 @@ blockquote {
   font-size: var(--font-size--body-small);
   line-height: var(--line-height--ratio-1-55);
 }
+.nav_panel-pages {
+  border: 1px solid var(--role-line);
+  border-radius: var(--radius--large);
+  background-color: var(--role-page);
+  align-items: flex-start;
+  column-gap: var(--spacing-36);
+  width: 100%;
+  padding: var(--spacing-32);
+  display: flex;
+  box-shadow: var(--shadow-4);
+}
+.nav_multi {
+  flex-direction: column;
+  flex: 0 330px;
+  row-gap: var(--spacing-22);
+  min-width: 0;
+  display: flex;
+}
+.nav_multi-row {
+  align-items: flex-start;
+  column-gap: var(--spacing-14);
+  display: flex;
+}
+.nav_multi-icon {
+  border-radius: var(--radius--field);
+  background-color: var(--role-surface-2);
+  width: 40px;
+  height: 40px;
+  color: var(--role-ink-2);
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+.nav_multi-text {
+  flex-direction: column;
+  row-gap: var(--spacing-4);
+  min-width: 0;
+  display: flex;
+}
+.nav_multi-title {
+  color: var(--role-ink);
+  font-size: var(--font-size--body-medium);
+  line-height: var(--line-height--ratio-1-35);
+  font-weight: var(--fonts-weights--medium);
+  letter-spacing: var(--letter-spacing--tight-0-24-px);
+}
+.nav_multi-links {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2) var(--spacing-10);
+  display: flex;
+}
+.nav_multi-link {
+  color: var(--role-ink-2);
+  font-size: var(--font-size--body-small);
+  line-height: var(--line-height--ratio-1-55);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color var(--motion-fast);
+}
+.nav_multi-link:hover {
+  color: var(--role-accent);
+}
+.nav_dot {
+  background-color: var(--role-ink-2);
+  border-radius: 50%;
+  flex: none;
+  width: 4px;
+  height: 4px;
+}
+.nav_pages-col {
+  flex-direction: column;
+  flex: 0 140px;
+  row-gap: var(--spacing-12);
+  min-width: 0;
+  display: flex;
+}
 .nav_mobile-featured {
   padding-top: var(--spacing-16);
   display: none;
@@ -2724,6 +2802,22 @@ blockquote {
   }
   .nav_platform, .nav_featured {
     display: none;
+  }
+  .nav_panel-pages {
+    box-shadow: none;
+    background-color: transparent;
+    border-width: 0;
+    border-radius: 0;
+    flex-wrap: wrap;
+    gap: var(--spacing-22) var(--spacing-16);
+    padding: 0 0 var(--spacing-18);
+  }
+  .nav_multi {
+    flex: 0 0 100%;
+    row-gap: var(--spacing-16);
+  }
+  .nav_pages-col {
+    flex: 40%;
   }
   .nav_mobile-featured {
     display: block;

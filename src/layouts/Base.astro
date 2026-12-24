@@ -6,8 +6,9 @@ import '../design-system/theme.css';
 import '../design-system/variables.css';
 import '../styles/global.css';
 import '../styles/brand.css';
+import FreeVersion from '../components/FreeVersion.astro';
 import siteConfig from '../site.config.json';
-const { title, description = '', page: pageKey = '' } = Astro.props;
+const { title, description = '', page: pageKey = '', strip = true } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en" data-page={pageKey}>
@@ -64,6 +65,7 @@ const { title, description = '', page: pageKey = '' } = Astro.props;
     <main class="main-wrapper">
       <slot />
     </main>
+    {strip && <FreeVersion />}
     <Footer />
   </div>
   <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
