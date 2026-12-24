@@ -6,13 +6,8 @@ import Base from '../layouts/Base.astro';
 const link = 'https://loonis.co/templates/lattis?utm_source=github&utm_medium=free-demo&utm_campaign=lattis';
 const demo = 'https://demo-lattis.loonis.app/';
 const img = '/images/full-template/';
-const asks = [
-  ['How does it work?', 'Three product page layouts: a big diagram, product screens, or scores and charts.', 'product-1', 'Product', 'product-1'],
-  ['What will it cost?', 'Plans on top, then what each unit costs and a full comparison.', 'pricing', 'Pricing', 'pricing'],
-  ['Is our data safe?', 'Controls, certificates and answers for a security review, on one page.', 'security', 'Security', 'security'],
-  ['Who uses it already?', 'Customer stories, each with its own page.', 'customers', 'Customers', 'customers'],
-  ['How do we start?', 'A quickstart with a side menu and code examples to copy.', 'docs', 'Docs', 'docs'],
-];
+// the moving pages in the banner: two columns
+const wall = [['dark-security', 'home-dark', 'dark-pricing', 'dark-docs'], ['dark-integrations', 'dark-product-3', 'dark-changelog', 'dark-product-1']];
 const tools = [['claude', 'Claude'], ['chatgpt', 'ChatGPT'], ['cursor', 'Cursor'], ['codex', 'Codex'], ['claude-code', 'Claude Code'], ['lovable', 'Lovable'], ['grok', 'Grok']];
 const formats = [
   ['code', 'Code', 'The Astro project, with a guide for your AI in 8 steps.'],
@@ -42,70 +37,21 @@ const logo = (name: string) => `--logo: url(${img}logos/${name}.svg)`;
   <section class="ft-top">
     <div class="padding-global">
       <div class="container-default">
-        <div class="ft-top_head">
-          <p class="ft-label">Free demo, 1 page of 14</p>
-          <h1 class="heading-style-h2">You have seen the home page. <span class="heading-accent">Here is the whole website.</span></h1>
-          <p class="text-size-large">Lattis is a website template for AI and developer platforms. The full version adds products, pricing, docs, security and customers, in the same design.</p>
-          <div class="button-group ft-center">
-            <a href={link} class="button w-button" data-full-link>Get all 14 pages for $89</a>
-            <a href={demo} target="_blank" rel="noopener" class="button is-secondary w-button">Open the live demo</a>
-          </div>
-        </div>
-        <div class="ft-stage" aria-hidden="true">
-          <img class="ft-stage_back" src="/images/cta.webp" alt="" width="2000" height="848" />
-          {['docs', 'security', 'product-3', 'pricing'].map((f, i) => <img class={`ft-stage_page is-${i + 1}`} src={`${img}${f}.webp`} alt="" width="960" height="667" />)}
-          <div class="ft-stage_page is-home"><img src={`${img}home.webp`} alt="" width="960" height="667" /><span>Your free page</span></div>
-        </div>
-        <div class="ft-facts">
-          <div><p>Works with</p><ul>{tools.map(([f, name]) => <li><i class="ft-logo" style={logo(f)}></i>{name}</li>)}</ul></div>
-          <div><p>You get</p><ul>{formats.map(([f, name]) => <li><i class="ft-logo" style={logo(f)}></i>{name}</li>)}</ul></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ft-block">
-    <div class="padding-global">
-      <div class="container-default">
-        <div class="ft-intro">
-          <h2 class="heading-style-section">After the home page, <span class="heading-accent">people have questions.</span></h2>
-          <p>Someone likes your product and wants to know more. In the full Lattis, each question has its page.</p>
-        </div>
-        <div class="ft-ask">
-          <div class="ft-ask_list">
-            {asks.map(([q, a], i) => (
-              <button type="button" class="ft-ask_item" aria-pressed={i === 0 ? 'true' : 'false'}><strong>{q}</strong><span>{a}</span></button>
-            ))}
-          </div>
-          <div class="ft-ask_view">
-            {asks.map(([, , file, name, to], i) => (
-              <a href={demo + to} target="_blank" rel="noopener" class:list={['ft-ask_shot', { 'is-on': i === 0 }]}>
-                <img src={`${img}${file}.webp`} alt={`The ${name} page of Lattis`} width="960" height="667" loading="lazy" />
-                <span class="ft-open">{name}, view live ↗</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ft-block">
-    <div class="padding-global">
-      <div class="container-default">
-        <div class="ft-ai">
-          <div class="ft-ai_text">
-            <h2 class="heading-style-section">You say what to change. <span class="heading-accent">Your AI does it.</span></h2>
-            <p>The full template comes with a guide written for AI tools. It takes your AI through the work in 8 steps: your name, your words, your colors, every page. The design stays as it was made.</p>
-          </div>
-          <div class="ft-ai_chat" aria-hidden="true">
-            <img src="/images/cta.webp" alt="" width="2000" height="848" loading="lazy" />
-            <div>
-              <p>Change Lattis to my company.</p>
-              <p>Take our prices from this file.</p>
-              <p>Add a customer story.</p>
-              <p>We're hiring a data engineer in Berlin.</p>
+        <div class="ft-hero theme-dark">
+          <div class="ft-hero_text">
+            <h1 class="heading-style-h2">Free demo, <span class="heading-accent">1 page of 14.</span></h1>
+            <p class="text-size-large">Lattis is a website template for AI and developer platforms. The full version adds products, pricing, docs, security and customers, in the same design.</p>
+            <div class="button-group">
+              <a href={link} target="_blank" rel="noopener" class="button w-button" data-full-link>Get all 14 pages for $89</a>
+              <a href={demo} target="_blank" rel="noopener" class="button is-secondary w-button">Open the live demo</a>
             </div>
+            <div class="ft-facts">
+              <div><p>Works with</p><ul>{tools.map(([f, name]) => <li><i class="ft-logo" style={logo(f)}></i>{name}</li>)}</ul></div>
+              <div><p>Available in</p><ul>{formats.map(([f, name]) => <li><i class="ft-logo" style={logo(f)}></i>{name}</li>)}</ul></div>
+            </div>
+          </div>
+          <div class="ft-wall" aria-hidden="true">
+            <div class="ft-wall_tilt">{wall.map((col) => <div>{[...col, ...col].map((f) => <img src={`${img}${f}.webp`} alt="" width="800" height="556" />)}</div>)}</div>
           </div>
         </div>
       </div>
@@ -161,7 +107,7 @@ const logo = (name: string) => `--logo: url(${img}logos/${name}.svg)`;
             <p class="ft-price_sum">$89</p>
             <p>Once, for one website. No subscription.</p>
             <ul>{formats.map(([f, name, text]) => <li><i class="ft-logo" style={logo(f)}></i><span><strong>{name}</strong>{text}</span></li>)}</ul>
-            <a href={link} class="button w-button" data-full-link>Get the full Lattis</a>
+            <a href={link} target="_blank" rel="noopener" class="button w-button" data-full-link>Get the full Lattis</a>
           </div>
         </div>
         <p class="ft-keep">One page is enough? Keep the free one, also for client websites. <a href="/">Back to the home page</a></p>
@@ -171,13 +117,6 @@ const logo = (name: string) => `--logo: url(${img}logos/${name}.svg)`;
 </Base>
 
 <script is:inline>
-  // The questions: the page that answers the chosen one is shown next to them.
-  (function () {
-    var tabs = [].slice.call(document.querySelectorAll('.ft-ask_item')), shots = [].slice.call(document.querySelectorAll('.ft-ask_shot'));
-    function show(n) { tabs.forEach(function (t, i) { t.setAttribute('aria-pressed', i === n ? 'true' : 'false'); }); shots.forEach(function (s, i) { s.classList.toggle('is-on', i === n); }); }
-    tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); t.addEventListener('mouseenter', function () { show(i); }); });
-  })();
-
   // The live demo is linked from a few places. The link to loonis.co keeps the one the visitor came from.
   // Nothing is stored or sent.
   (function () {
@@ -190,13 +129,7 @@ const logo = (name: string) => `--logo: url(${img}logos/${name}.svg)`;
 </script>
 
 <style>
-  .ft-top { padding: 9.5rem 0 0; }
-  .ft-top_head { max-width: 50rem; margin: 0 auto; text-align: center; }
-  .ft-top_head h1 { margin: 1.5rem 0 0; text-wrap: balance; }
-  .ft-top_head h1 .heading-accent { display: block; }
-  .ft-top_head .text-size-large { max-width: 38rem; margin: 1.5rem auto 2rem; text-wrap: balance; color: var(--role-ink-muted); }
-  .ft-center { justify-content: center; }
-  .ft-label { display: inline-block; margin: 0; padding: 0.4rem 0.8rem; border-radius: 99rem; background: var(--role-surface-2); font-family: var(--font-label); font-size: 0.75rem; line-height: 1.4; color: var(--role-ink-muted); }
+  .ft-top { padding: 1.5rem 0 0; }
   .ft-block { padding: 8rem 0 0; scroll-margin-top: 1rem; }
   .ft-block.is-last { padding-bottom: 8rem; }
   .ft-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: 3rem; }
@@ -211,7 +144,7 @@ const logo = (name: string) => `--logo: url(${img}logos/${name}.svg)`;
   .ft-page_picture img { display: block; width: 100%; height: auto; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .ft-open { position: absolute; right: 0.75rem; bottom: 0.75rem; padding: 0.45rem 0.85rem; border-radius: 99rem; background: #111114; color: #fff; font-size: 0.8125rem; font-weight: 500; line-height: 1.3; opacity: 0; transform: translateY(0.4rem); transition: opacity 0.2s, transform 0.3s; }
   .ft-page:hover img, .ft-page:focus-visible img { transform: scale(1.04); }
-  .ft-page:hover .ft-open, .ft-page:focus-visible .ft-open, .ft-ask_shot .ft-open { opacity: 1; transform: none; }
+  .ft-page:hover .ft-open, .ft-page:focus-visible .ft-open { opacity: 1; transform: none; }
   .ft-page:hover .ft-page_name { color: var(--role-accent); }
   .ft-page_name { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.4; }
   .ft-page_name em { flex: none; align-self: flex-start; padding: 0 0.6rem; border-radius: 99rem; background: var(--role-accent-soft); color: var(--role-accent-deep); font-size: 0.8125rem; font-style: normal; line-height: 1.65; }
@@ -219,45 +152,25 @@ const logo = (name: string) => `--logo: url(${img}logos/${name}.svg)`;
   .ft-tick { color: var(--role-accent); font-weight: 600; }
   .ft-no { display: inline-block; width: 0.75rem; height: 1px; background: var(--role-ink-soft); vertical-align: middle; }
   .ft-logo { display: inline-block; flex: none; width: 1.125rem; height: 1.125rem; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
-  .ft-stage { position: relative; height: 36rem; margin-top: 4rem; border-radius: 1.5rem; overflow: hidden; }
-  .ft-stage_back { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .ft-stage_page { position: absolute; width: 34%; height: auto; border-radius: 0.75rem; box-shadow: 0 1rem 3rem rgb(0 0 0 / 28%); }
-  .ft-stage_page.is-1 { left: 3%; top: 9%; transform: rotate(-5deg); }
-  .ft-stage_page.is-2 { right: 3%; top: 9%; transform: rotate(5deg); }
-  .ft-stage_page.is-3 { left: 7%; bottom: 5%; transform: rotate(3deg); }
-  .ft-stage_page.is-4 { right: 7%; bottom: 5%; transform: rotate(-3deg); }
-  .ft-stage_page.is-home { left: 26%; top: 10%; width: 48%; }
-  .ft-stage_page.is-home img { display: block; width: 100%; height: auto; border-radius: inherit; }
-  .ft-stage_page.is-home span { position: absolute; left: 50%; bottom: -1rem; padding: 0.55rem 1.1rem; border-radius: 99rem; background: #111114; color: #fff; font-size: 0.875rem; font-weight: 500; line-height: 1.4; transform: translateX(-50%); white-space: nowrap; }
-  .ft-facts { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 3rem; margin-top: 2rem; }
-  .ft-facts p { margin: 0 0 0.75rem; font-size: 0.875rem; line-height: 1.4; color: var(--role-ink-soft); }
+  .ft-hero { --glow: oklch(from var(--role-accent) 0.5 0.2 h); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 44rem; border-radius: 1.5rem; overflow: hidden; color: var(--role-ink); background: radial-gradient(60rem 40rem at 20% 100%, color-mix(in srgb, var(--glow) 65%, transparent), transparent 70%), radial-gradient(50rem 34rem at 60% -10%, color-mix(in srgb, var(--glow) 55%, transparent), transparent 70%), var(--role-page); }
+  .ft-hero_text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 4rem 0 3rem 4rem; }
+  .ft-hero h1 { margin: auto 0 0; }
+  .ft-hero h1 .heading-accent { display: block; }
+  .ft-hero .text-size-large { max-width: 32rem; margin: 1.5rem 0 2rem; color: var(--role-ink-muted); }
+  .ft-facts { display: grid; gap: 1.5rem; margin-top: auto; padding-top: 3rem; }
+  .ft-facts p { margin: 0 0 0.75rem; font-size: 0.875rem; line-height: 1.4; color: var(--role-ink-muted); }
   .ft-facts ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin: 0; padding: 0; list-style: none; }
   .ft-facts li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.4; color: var(--role-ink); }
-  .ft-ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 1.25rem; }
-  .ft-ask_list { display: flex; flex-direction: column; gap: 0.25rem; }
-  .ft-ask_item { flex: 1; padding: 1rem 1.25rem; border: 0; border-radius: 1rem; background: none; text-align: left; cursor: pointer; transition: background-color 0.2s; }
-  .ft-ask_item strong { display: block; font-family: var(--font-heading); font-size: 1.25rem; font-weight: 500; line-height: 1.35; color: var(--role-ink-muted); }
-  .ft-ask_item span { display: block; margin-top: 0.3rem; font-size: 0.9375rem; line-height: 1.5; color: var(--role-ink-muted); }
-  .ft-ask_item[aria-pressed='true'] { background: var(--role-surface-2); }
-  .ft-ask_item[aria-pressed='true'] strong { color: var(--role-ink); }
-  .ft-ask_item:focus-visible { outline: 0.125rem solid var(--role-accent); outline-offset: 0.125rem; }
-  .ft-ask_view { display: grid; padding: 2rem; border-radius: 1.5rem; background: var(--role-surface-2); }
-  .ft-ask_shot { position: relative; grid-area: 1 / 1; align-self: center; border-radius: 0.75rem; overflow: hidden; box-shadow: 0 1rem 3rem rgb(0 0 0 / 12%); opacity: 0; visibility: hidden; transform: translateY(0.75rem); transition: opacity 0.35s, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.35s; }
-  .ft-ask_shot.is-on { opacity: 1; visibility: visible; transform: none; }
-  .ft-ask_shot img { display: block; width: 100%; height: auto; }
-  .ft-ai { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-  .ft-ai h2, .ft-have h2 { margin: 0; }
-  .ft-ai h2 .heading-accent, .ft-have h2 .heading-accent, .ft-intro h2 .heading-accent { display: block; }
-  .ft-ai_text p { max-width: 32rem; margin: 1.5rem 0 0; color: var(--role-ink-muted); }
-  .ft-ai_chat { position: relative; display: grid; min-height: 28rem; padding: 2.5rem; border-radius: 1.5rem; overflow: hidden; }
-  .ft-ai_chat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .ft-ai_chat div { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 0.75rem; }
-  .ft-ai_chat p { margin: 0; padding: 0.9rem 1.25rem; border-radius: 1.25rem 1.25rem 0.3rem 1.25rem; background: #fff; color: #111114; font-size: 1.0625rem; line-height: 1.4; box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 14%); }
-  .ft-ai_chat p:nth-child(2) { margin-right: 2.5rem; }
-  .ft-ai_chat p:nth-child(3) { margin-right: 1rem; }
-  .ft-ai_chat p:nth-child(4) { margin-right: 3.5rem; }
+  .ft-wall { position: absolute; inset: 0 0 0 50%; overflow: hidden; }
+  .ft-wall_tilt { position: absolute; inset: -8rem -5rem -8rem 2.5rem; display: flex; gap: 1.25rem; transform: rotate(-5deg); }
+  .ft-wall_tilt > div { flex: 1; min-width: 0; animation: ft-wall 48s linear infinite; }
+  .ft-wall_tilt > div + div { animation-direction: reverse; }
+  .ft-wall img { display: block; width: 100%; height: auto; aspect-ratio: 36 / 25; margin-bottom: 1.25rem; border-radius: 0.875rem; object-fit: cover; object-position: top; box-shadow: 0 0 0 1px rgb(255 255 255 / 10%), 0 1rem 2.5rem rgb(0 0 0 / 35%); }
+  @keyframes ft-wall { to { transform: translateY(-50%); } }
   .ft-end { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.25rem; }
   .ft-have { padding: 3rem; border-radius: 1.5rem; background: var(--role-surface-2); }
+  .ft-have h2 { margin: 0; }
+  .ft-have h2 .heading-accent, .ft-intro h2 .heading-accent { display: block; }
   .ft-have table { width: 100%; margin-top: 2rem; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
   .ft-have th, .ft-have td { padding: 0.8rem 0.5rem; border-bottom: 1px solid var(--role-line); text-align: left; font-weight: 400; color: var(--role-ink-muted); }
   .ft-have th:first-child { padding-left: 0; }
@@ -277,28 +190,26 @@ const logo = (name: string) => `--logo: url(${img}logos/${name}.svg)`;
   @media (hover: none) { .ft-page .ft-open { opacity: 1; transform: none; } }
   @media (max-width: 991px) {
     .ft-group { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-    .ft-ask, .ft-ai, .ft-end { grid-template-columns: minmax(0, 1fr); }
-    .ft-ask_view { order: -1; }
-    .ft-ai { gap: 2.5rem; }
+    .ft-end, .ft-hero { grid-template-columns: minmax(0, 1fr); }
+    .ft-hero { min-height: 0; }
+    .ft-hero_text { padding: 3rem 3rem 2.5rem; }
+    .ft-hero h1, .ft-facts { margin-top: 0; }
+    .ft-wall { position: relative; inset: auto; height: 26rem; }
+    .ft-wall_tilt { inset: -8rem -2rem; }
   }
   @media (max-width: 767px) {
-    .ft-top { padding-top: 7rem; }
-    .ft-stage { height: 17rem; margin-top: 3rem; }
-    .ft-stage_page { width: 52%; border-radius: 0.4rem; }
-    .ft-stage_page.is-1 { left: -10%; }
-    .ft-stage_page.is-2 { right: -10%; }
-    .ft-stage_page.is-3 { left: -8%; }
-    .ft-stage_page.is-4 { right: -8%; }
-    .ft-stage_page.is-home { left: 14%; top: 18%; width: 72%; }
+    .ft-top { padding-top: 0.5rem; }
+    .ft-hero_text { padding: 2.25rem 1.5rem; }
+    .ft-hero .button-group { width: 100%; }
+    .ft-wall { height: 18rem; }
+    .ft-wall_tilt { gap: 0.75rem; }
+    .ft-wall img { margin-bottom: 0.75rem; border-radius: 0.5rem; }
     .ft-block { padding-top: 5rem; }
     .ft-block.is-last { padding-bottom: 5rem; }
     .ft-group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.75rem; }
     .ft-page .ft-open { display: none; }
-    .ft-ask_view { position: sticky; top: 5rem; z-index: 1; padding: 1rem; }
-    .ft-ai_chat { min-height: 22rem; padding: 1.25rem; }
-    .ft-ai_chat p { font-size: 0.9375rem; }
     .ft-have, .ft-price { padding: 1.75rem 1.25rem; }
     .ft-have table { font-size: 0.875rem; }
   }
-  @media (prefers-reduced-motion: reduce) { .ft-page_picture img, .ft-open, .ft-ask_shot { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .ft-page_picture img, .ft-open { transition: none; } .ft-wall_tilt > div { animation: none; } }
 </style>
