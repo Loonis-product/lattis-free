@@ -1,0 +1,172 @@
+---
+const { lx = {} } = Astro.props;
+---
+<section id="developers" class="h1-developers theme-dark" data-section="home/07-h1-developers" {...lx}>
+        <div class="padding-global">
+          <div class="container-default">
+            <div class="h1-dev_head">
+              <h2 animate="heading-reveal" class="heading-style-section">Or build on <span class="heading-accent">the API directly.</span></h2>
+              <div animate="fade-up" class="button-group h1-dev_head-cta" data-motion="c-cta">
+                <a href="/full-template" class="button is-secondary is-small w-button">Explore the docs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="h1-dev_band">
+          <div class="padding-global">
+            <div class="container-default">
+              <div class="h1-dev_layout">
+                <div animate="fade-up" data-interaction="code-tabs" class="h1-dev_code-card">
+                  <div class="h1-dev_tabbar">
+                    <div class="h1-dev_tabs">
+                      <div class="h1-dev_tab">Python</div>
+                      <div class="h1-dev_tab-active">TypeScript</div>
+                      <div class="h1-dev_tab">cURL</div>
+                    </div>
+                    <div class="h1-dev_file">agents/run.ts</div>
+                  </div>
+                  <div class="h1-dev_code">
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">1</div>
+                      <div class="h1-dev_src"><span class="h1-dev_kw">import</span> &#123; Lattis &#125; <span class="h1-dev_kw">from</span> <span class="h1-dev_str">"your-sdk"</span>;</div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">2</div>
+                      <div class="h1-dev_src"></div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">3</div>
+                      <div class="h1-dev_src"><span class="h1-dev_kw">const</span> client = <span class="h1-dev_kw">new</span> Lattis(&#123; apiKey: process.env.LATTIS_API_KEY &#125;);</div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">4</div>
+                      <div class="h1-dev_src"></div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">5</div>
+                      <div class="h1-dev_src"><span class="h1-dev_kw">const</span> run = <span class="h1-dev_kw">await</span> client.agents.run(&#123;</div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">6</div>
+                      <div class="h1-dev_src-indent">agent: <span class="h1-dev_str">"support-triage"</span>,</div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">7</div>
+                      <div class="h1-dev_src-indent">input: <span class="h1-dev_str">"Customer reports a failed export"</span>,</div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">8</div>
+                      <div class="h1-dev_src-indent">tools: [<span class="h1-dev_str">"search_tickets"</span>, <span class="h1-dev_str">"read_logs"</span>],</div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">9</div>
+                      <div class="h1-dev_src-indent">stream: <span class="h1-dev_kw">true</span>,</div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">10</div>
+                      <div class="h1-dev_src">&#125;);</div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">11</div>
+                      <div class="h1-dev_src"></div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">12</div>
+                      <div class="h1-dev_src"><span class="h1-dev_kw">for await</span>(const event of run) &#123;</div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">13</div>
+                      <div class="h1-dev_src-indent">console.<span class="h1-dev_kw">log</span>(event.type, event.data);</div>
+                    </div>
+                    <div class="h1-dev_line">
+                      <div class="h1-dev_ln">14</div>
+                      <div class="h1-dev_src">&#125;</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="h1-dev_side">
+                  <div animate="stagger" class="h1-dev_apis" data-motion="c-rows">
+                    <a href="/full-template" class="h1-dev_api w-inline-block">
+                      <div class="icon-tile"><img data-decorative src="/images/icon-routing.svg" loading="lazy" alt="" class="icon-tile_icon" width="24" height="24" /><img data-decorative src="/images/icon-routing.svg" loading="lazy" aria-hidden="true" alt="" class="icon-tile_icon-dark" width="24" height="24" /></div>
+                      <div class="h1-dev_api-text">
+                        <h3 class="h1-dev_api-title">Inference API</h3>
+                        <p class="text-size-small h1-dev_api-desc">POST /v1/chat · 140+ models, routing and caching as config</p>
+                      </div>
+                      <div class="h1-dev_api-arrow">→</div>
+                    </a>
+                    <a href="/full-template" class="h1-dev_api w-inline-block">
+                      <div class="icon-tile"><img data-decorative src="/images/icon-sandbox.svg" loading="lazy" alt="" class="icon-tile_icon" width="24" height="24" /><img data-decorative src="/images/icon-sandbox.svg" loading="lazy" aria-hidden="true" alt="" class="icon-tile_icon-dark" width="24" height="24" /></div>
+                      <div class="h1-dev_api-text">
+                        <h3 class="h1-dev_api-title">Agents API</h3>
+                        <p class="text-size-small h1-dev_api-desc">POST /v1/agents/run · tools, sandboxes, approvals</p>
+                      </div>
+                      <div class="h1-dev_api-arrow">→</div>
+                    </a>
+                    <a href="/full-template" class="h1-dev_api w-inline-block">
+                      <div class="icon-tile"><img data-decorative src="/images/icon-evals.svg" loading="lazy" alt="" class="icon-tile_icon" width="24" height="24" /><img data-decorative src="/images/icon-evals.svg" loading="lazy" aria-hidden="true" alt="" class="icon-tile_icon-dark" width="24" height="24" /></div>
+                      <div class="h1-dev_api-text">
+                        <h3 class="h1-dev_api-title">Evals API</h3>
+                        <p class="text-size-small h1-dev_api-desc">POST /v1/evals · graders and CI gate</p>
+                      </div>
+                      <div class="h1-dev_api-arrow">→</div>
+                    </a>
+                  </div>
+                  <div class="h1-dev_integrations">
+                    <div class="h1-dev_integrations-title">Plugs into the stack you already run</div>
+                    <div animate="stagger" data-cms="integrations" class="h1-dev_chips" data-motion="c-logos">
+                      <a href="/full-template" class="chip w-inline-block">
+                        <div class="chip_dot"></div>
+                        <div class="chip_label">Databases</div>
+                      </a>
+                      <a href="/full-template" class="chip w-inline-block">
+                        <div class="chip_dot"></div>
+                        <div class="chip_label">Warehouses</div>
+                      </a>
+                      <a href="/full-template" class="chip w-inline-block">
+                        <div class="chip_dot"></div>
+                        <div class="chip_label">Monitoring</div>
+                      </a>
+                      <a href="/full-template" class="chip w-inline-block">
+                        <div class="chip_dot"></div>
+                        <div class="chip_label">Dashboards</div>
+                      </a>
+                      <a href="/full-template" class="chip w-inline-block">
+                        <div class="chip_dot"></div>
+                        <div class="chip_label">CI pipelines</div>
+                      </a>
+                      <a href="/full-template" class="chip w-inline-block">
+                        <div class="chip_dot"></div>
+                        <div class="chip_label">SSO</div>
+                      </a>
+                      <a href="/full-template" class="chip w-inline-block">
+                        <div class="chip_dot"></div>
+                        <div class="chip_label">Chat</div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="padding-global">
+            <div class="container-default">
+              <div animate="stagger" class="h1-dev_stats-grid" data-motion="c-stats">
+                <div class="h1-dev_stat">
+                  <div class="h1-dev_stat-number">2.1B</div>
+                  <div class="text-size-small h1-dev_stat-label">requests served per month</div>
+                </div>
+                <div class="h1-dev_stat">
+                  <div class="h1-dev_stat-number">38 ms</div>
+                  <div class="text-size-small h1-dev_stat-label">median time to first token</div>
+                </div>
+                <div class="h1-dev_stat">
+                  <div class="h1-dev_stat-number">99.99%</div>
+                  <div class="text-size-small h1-dev_stat-label">uptime, last 12 months</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

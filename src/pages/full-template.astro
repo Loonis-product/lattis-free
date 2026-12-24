@@ -1,0 +1,67 @@
+---
+// This page shows what the full Lattis template has. It is not part of your website:
+// point the links to your own pages, then delete this file and public/images/full-template/.
+import Base from '../layouts/Base.astro';
+
+const link = 'https://loonis.co/templates/lattis?utm_source=github&utm_medium=free-demo&utm_campaign=lattis';
+const pages = [
+  ['home', 'Home'], ['product', 'Product'], ['pricing', 'Pricing'], ['docs', 'Docs'], ['security', 'Security'],
+  ['customers', 'Customers'], ['integrations', 'Integrations'], ['changelog', 'Changelog'], ['demo', 'Book a demo'],
+  ['careers', 'Careers'], ['job', 'Job opening'], ['about', 'About'], ['blog', 'Blog'], ['contact', 'Contact'],
+];
+---
+<Base title="The full Lattis template" description="This free version is the home page of Lattis. See the other pages of the full template." page="full-template">
+  <section class="full">
+    <div class="padding-global">
+      <div class="container-default">
+        <div class="full_head">
+          <h1 class="heading-style-h2">This page is part of <span class="heading-accent">the full template.</span></h1>
+          <p class="text-size-large">The free version of Lattis is the home page. The full version has 14 pages, 3 home page layouts, 3 product page layouts and 6 color themes. It was designed by people at Loonis, and you can edit it with your AI tool.</p>
+          <div class="button-group">
+            <a href={link} class="button w-button" data-full-link>Get the full template, $89</a>
+            <a href="/" class="button is-secondary w-button">Back to the home page</a>
+          </div>
+        </div>
+        <ul class="full_grid">
+          {pages.map(([file, name], i) => (
+            <li>
+              <img src={`/images/full-template/${file}.webp`} alt={`${name} page of the full Lattis template`} width="960" height="667" loading={i < 2 ? 'eager' : 'lazy'} />
+              <h2>{name}{file === 'home' && <span>In this free version</span>}</h2>
+            </li>
+          ))}
+        </ul>
+        <div class="full_end">
+          <h2 class="heading-style-section">All 14 pages, <span class="heading-accent">one price.</span></h2>
+          <p class="text-size-large">$89 once, for one website.</p>
+          <div class="button-group"><a href={link} class="button w-button" data-full-link>See it on loonis.co</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  // The live demo is linked from a few places. The link to loonis.co keeps the one the visitor came from.
+  // Nothing is stored or sent.
+  (function () {
+    var read = function (url) { try { return new URL(url).searchParams.get('utm_source'); } catch (e) { return null; } };
+    var from = read(location.href) || (document.referrer.indexOf(location.origin + '/') === 0 ? read(document.referrer) : null);
+    if (['astro-themes', 'vercel-templates', 'reddit'].indexOf(from) < 0) return;
+    document.querySelectorAll('[data-full-link]').forEach(function (a) { a.href = a.href.replace('utm_source=github', 'utm_source=' + from); });
+    document.querySelectorAll('a[href^="/"]').forEach(function (a) { var u = new URL(a.href); u.searchParams.set('utm_source', from); a.href = u.pathname + u.search + u.hash; });
+  })();
+</script>
+
+<style>
+  .full { padding: 10rem 0 7rem; }
+  .full_head { max-width: 46rem; }
+  .full_head p, .full_end p { margin: 1.25rem 0 2rem; color: var(--role-ink-muted); }
+  .full_grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; margin: 5rem 0; padding: 0; list-style: none; }
+  .full_grid img { display: block; width: 100%; height: auto; border: 1px solid var(--role-line); border-radius: 1.5rem; }
+  .full_grid h2 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin: 1rem 0 0; font-family: var(--font-body); font-size: 1rem; font-weight: 500; line-height: 1.5; letter-spacing: 0; color: var(--role-ink); }
+  .full_grid span { color: var(--role-ink-soft); font-weight: 400; }
+  @media (max-width: 767px) {
+    .full { padding: 7rem 0 4rem; }
+    .full_grid { grid-template-columns: minmax(0, 1fr); margin: 3.5rem 0; }
+  }
+</style>

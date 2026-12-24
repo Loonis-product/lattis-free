@@ -1,0 +1,66 @@
+---
+const { lx = {} } = Astro.props;
+---
+<section id="customers" class="h1-customers" data-section="home/08-h1-customers" {...lx}>
+        <div aria-hidden="true" class="section-rails"></div>
+        <div class="padding-global">
+          <div class="container-default">
+            <div class="h1-section-head">
+              <h2 animate="heading-reveal" class="heading-style-section">Teams that ship <span class="heading-accent">on Lattis.</span></h2>
+              <div animate="fade-up" class="button-group h1-customers_cta" data-motion="c-cta">
+                <a href="/full-template" class="button is-secondary is-small w-button">All customer stories</a>
+              </div>
+            </div>
+            <div data-cms="customers" class="h1-customers_stories">
+              <a animate="image-reveal" href="/full-template" class="h1-customers_featured w-inline-block"><img src="/images/northwind.webp" loading="lazy" sizes="(max-width: 2000px) 100vw, 2000px" srcset="/images/northwind-p-500.webp 500w, /images/northwind-p-800.webp 800w, /images/northwind-p-1080.webp 1080w, /images/northwind-p-1600.webp 1600w, /images/northwind-p-2000.webp 2000w, /images/northwind.webp 2000w" alt="Peach and cobalt Pixel Bloom lattice for the Northwind Labs story" class="h1-customers_featured-image" width="2000" height="848" />
+                <div class="h1-customers_quote theme-light" data-motion="c-float">
+                  <div class="h1-customers_quote-meta">
+                    <div class="h1-customers_quote-company">Northwind Labs</div>
+                    <div class="h1-customers_quote-product">Inference + Agents</div>
+                  </div>
+                  <p class="h1-customers_quote-text">“We expected a migration. It was a config change.”</p>
+                  <div class="h1-customers_metrics">
+                    <div class="h1-customers_metric">
+                      <div class="h1-customers_metric-value">62%</div>
+                      <div class="text-size-small h1-customers_metric-label">lower inference cost</div>
+                    </div>
+                    <div class="h1-customers_metric">
+                      <div class="h1-customers_metric-value">38 ms</div>
+                      <div class="text-size-small h1-customers_metric-label">p50 latency</div>
+                    </div>
+                    <div class="h1-customers_metric">
+                      <div class="h1-customers_metric-value">0</div>
+                      <div class="text-size-small h1-customers_metric-label">code changes</div>
+                    </div>
+                  </div>
+                  <div class="text-size-small h1-customers_author">CTO</div>
+                </div>
+              </a>
+              <div animate="stagger" class="h1-customers_more" data-motion="c-cards">
+                <a href="/full-template" class="story-card w-inline-block">
+                  <div class="story-card_top">
+                    <div class="story-card_company">Heliora</div>
+                    <div class="story-card_product">AGENTS</div>
+                  </div>
+                  <div class="story-card_body">
+                    <div class="story-card_metric">6 weeks</div>
+                    <p class="text-size-small story-card_desc">to ship a coding agent to 40,000 developers</p>
+                  </div>
+                  <div class="story-card_link">Read the story →</div>
+                </a>
+                <a href="/full-template" class="story-card w-inline-block">
+                  <div class="story-card_top">
+                    <div class="story-card_company">Ospreyline</div>
+                    <div class="story-card_product">AGENTS + EVALS</div>
+                  </div>
+                  <div class="story-card_body">
+                    <div class="story-card_metric">71%</div>
+                    <p class="text-size-small story-card_desc">of tier-one support automated, with approvals</p>
+                  </div>
+                  <div class="story-card_link">Read the story →</div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

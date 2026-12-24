@@ -1,0 +1,43 @@
+---
+const { lx = {} } = Astro.props;
+---
+<section class="h1-platform" data-section="home/04-h1-platform" {...lx}>
+        <div aria-hidden="true" class="section-rails"></div>
+        <div class="padding-global">
+          <div class="container-default">
+            <div class="h1-platform_head">
+              <h2 animate="heading-reveal" class="heading-style-section">Three products built on <span class="heading-accent">one platform.</span></h2>
+              <p animate="fade-up" class="text-size-large h1-platform_intro" data-motion="c-lead">One console for routing, runs and quality. Every request, tool call and score lands in the same trace.</p>
+            </div>
+            <div class="h1-platform_frame">
+              <div animate="stagger" class="h1-platform_preview" data-motion="c-stack">
+                <div class="h1-platform_console theme-light"><img src="/images/ui-home-1-console.webp" loading="lazy" sizes="(max-width: 1620px) 100vw, 1620px" srcset="/images/ui-home-1-console-p-500.webp 500w, /images/ui-home-1-console-p-800.webp 800w, /images/ui-home-1-console-p-1080.webp 1080w, /images/ui-home-1-console-p-1600.webp 1600w, /images/ui-home-1-console.webp 1620w" alt="Lattis console overview showing requests, p50 latency, cost, eval pass rate, a requests-by-model chart and recent agent runs" class="h1-platform_shot" width="1620" height="960" /></div>
+                <div class="h1-platform_agent theme-light"><img src="/images/ui-home-1-agent-run.webp" loading="lazy" sizes="(max-width: 620px) 100vw, 620px" srcset="/images/ui-home-1-agent-run-p-500.webp 500w, /images/ui-home-1-agent-run.webp 620w" alt="Agent run window for refund-review with tool steps and a pending approval for a refund over $200" class="h1-platform_shot" width="620" height="880" /></div>
+              </div>
+              <div animate="stagger" class="h1-platform_products" data-motion="c-cards">
+                <a href="/full-template" class="h1-platform_product w-inline-block">
+                  <div class="icon-tile"><img data-decorative src="/images/icon-routing.svg" loading="lazy" alt="" class="icon-tile_icon" width="24" height="24" /><img data-decorative src="/images/icon-routing.svg" loading="lazy" aria-hidden="true" alt="" class="icon-tile_icon-dark" width="24" height="24" /></div>
+                  <div class="h1-platform_product-text">
+                    <h3 class="h1-platform_product-title">Lattis Inference →</h3>
+                    <p class="text-size-small h1-platform_product-desc">Serve and route 140+ models behind one API.</p>
+                  </div>
+                </a>
+                <a href="/full-template" class="h1-platform_product w-inline-block">
+                  <div class="icon-tile"><img data-decorative src="/images/icon-sandbox.svg" loading="lazy" alt="" class="icon-tile_icon" width="24" height="24" /><img data-decorative src="/images/icon-sandbox.svg" loading="lazy" aria-hidden="true" alt="" class="icon-tile_icon-dark" width="24" height="24" /></div>
+                  <div class="h1-platform_product-text">
+                    <h3 class="h1-platform_product-title">Lattis Agents →</h3>
+                    <p class="text-size-small h1-platform_product-desc">Tool-using agents in isolated sandboxes.</p>
+                  </div>
+                </a>
+                <a href="/full-template" class="h1-platform_product w-inline-block">
+                  <div class="icon-tile"><img data-decorative src="/images/icon-evals.svg" loading="lazy" alt="" class="icon-tile_icon" width="24" height="24" /><img data-decorative src="/images/icon-evals.svg" loading="lazy" aria-hidden="true" alt="" class="icon-tile_icon-dark" width="24" height="24" /></div>
+                  <div class="h1-platform_product-text">
+                    <h3 class="h1-platform_product-title">Lattis Evals →</h3>
+                    <p class="text-size-small h1-platform_product-desc">Score every change before traffic shifts.</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

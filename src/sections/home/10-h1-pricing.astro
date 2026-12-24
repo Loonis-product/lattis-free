@@ -1,0 +1,77 @@
+---
+const { lx = {} } = Astro.props;
+---
+<section id="pricing" class="h1-pricing" data-section="home/10-h1-pricing" {...lx}>
+        <div aria-hidden="true" class="section-rails"></div>
+        <div class="padding-global">
+          <div class="container-default">
+            <div class="h1-section-head">
+              <h2 animate="heading-reveal" class="heading-style-section">Pricing that scales <span class="heading-accent">with usage, not seats.</span></h2>
+              <div animate="fade-up" class="button-group h1-pricing_head-cta" data-motion="c-cta">
+                <a href="/full-template" class="button is-secondary is-small w-button">Compare plans</a>
+              </div>
+            </div>
+            <div animate="stagger" class="h1-pricing_plans" data-motion="c-cards">
+              <div class="h1-pricing_plan">
+                <div class="h1-pricing_top">
+                  <h3 class="h1-pricing_name">Developer</h3>
+                </div>
+                <div class="h1-pricing_price-row">
+                  <div class="h1-pricing_price">Free</div>
+                </div>
+                <p class="text-size-small h1-pricing_desc">Prototypes and side projects</p>
+                <ul role="list" class="h1-pricing_list">
+                  <li class="h1-pricing_item">1M tokens per month</li>
+                  <li class="h1-pricing_item">100 sandbox minutes</li>
+                  <li class="h1-pricing_item">3 agents</li>
+                  <li class="h1-pricing_item">Community support</li>
+                </ul>
+                <div class="h1-pricing_cta">
+                  <a href="/full-template" class="button is-secondary w-button">Start free</a>
+                </div>
+              </div>
+              <div class="h1-pricing_plan-featured">
+                <div class="h1-pricing_top">
+                  <h3 class="h1-pricing_name">Team</h3>
+                  <div class="h1-pricing_badge">Most teams start here</div>
+                </div>
+                <div class="h1-pricing_price-row">
+                  <div class="h1-pricing_price">$249</div>
+                  <div class="text-size-small h1-pricing_per">/ month</div>
+                </div>
+                <p class="text-size-small h1-pricing_desc">Products in production</p>
+                <ul role="list" class="h1-pricing_list">
+                  <li class="h1-pricing_item">50M tokens included, then usage</li>
+                  <li class="h1-pricing_item">5,000 sandbox minutes</li>
+                  <li class="h1-pricing_item">Unlimited agents</li>
+                  <li class="h1-pricing_item">Evals with CI gate</li>
+                </ul>
+                <div class="h1-pricing_cta">
+                  <a href="/full-template" class="button w-inline-block">
+                    <div>Start Team trial</div>
+                  </a>
+                </div>
+              </div>
+              <div class="h1-pricing_plan">
+                <div class="h1-pricing_top">
+                  <h3 class="h1-pricing_name">Enterprise</h3>
+                </div>
+                <div class="h1-pricing_price-row">
+                  <div class="h1-pricing_price">Custom</div>
+                </div>
+                <p class="text-size-small h1-pricing_desc">Regulated and high-volume workloads</p>
+                <ul role="list" class="h1-pricing_list">
+                  <li class="h1-pricing_item">Private networking and SSO</li>
+                  <li class="h1-pricing_item">Data residency per key</li>
+                  <li class="h1-pricing_item">Dedicated capacity</li>
+                  <li class="h1-pricing_item">99.99% SLA</li>
+                </ul>
+                <div class="h1-pricing_cta">
+                  <a href="/full-template" class="button is-secondary w-button">Talk to sales</a>
+                </div>
+              </div>
+            </div>
+            <p animate="fade-up" class="text-size-small h1-pricing_note" data-motion="c-fade">Usage beyond included amounts from $0.71 per 1M routed tokens. No platform fee until Enterprise.</p>
+          </div>
+        </div>
+      </section>

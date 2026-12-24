@@ -1,0 +1,376 @@
+/* Colors, roles and tokens. Your own values go in src/styles/brand.css */
+:root {
+  --color-white: #ffffff;
+  --color-cloud: #f5f5f7;
+  --color-haze: #ededf1;
+  --color-line-grey: #dedee4;
+  --color-steel-line: #cfcfd7;
+  --color-pewter: #b3b3bd;
+  --color-ink: #111114;
+  --color-graphite: #2a2a31;
+  --color-slate: #5f5f69;
+  --color-stone: #6b6b75;
+  --color-mist-grey: #9a9aa5;
+  --color-inverse: #0a0a0b;
+  --color-scrim-navy: #06081a;
+  --color-cobalt: #3b63e6;
+  --color-deep-cobalt: #2a4bc0;
+  --color-cobalt-wash: #e6ecff;
+  --color-periwinkle: #9db7ff;
+  --color-night: #09090b;
+  --color-night-ink: #f2f2f0;
+  --color-night-surface: #121216;
+  --color-night-100: #18181d;
+  --color-night-line: #26262d;
+  --color-night-300: #303038;
+  --color-night-400: #3e3e47;
+  --color-night-stone: #8c8c96;
+  --color-night-500: #70707a;
+  --color-night-inverse: #141419;
+  --color-night-700: #9a9aa1;
+  --color-night-800: #c9c9cf;
+  --color-pale-cobalt: #c3d2ff;
+  --color-night-cobalt: #18234a;
+  --color-jet: #000000;
+  --color-error-red: #d64545;
+  --color-night-error: #ff7a7a;
+  --color-figma-purple: #a259ff;
+  --color-figma-blue: #1abcfe;
+}
+:root {
+  --role-ink: var(--color-ink);
+  --role-page: var(--color-white);
+  --role-surface: var(--color-cloud);
+  --role-accent: var(--color-cobalt);
+  --role-accent-deep: var(--color-deep-cobalt);
+  --role-line: var(--color-line-grey);
+  --role-on-photo: var(--color-white);
+  --role-overlay: var(--color-scrim-navy);
+  --role-surface-2: var(--color-haze);
+  --role-line-strong: var(--color-steel-line);
+  --role-line-dark: var(--color-pewter);
+  --role-ink-soft: var(--color-stone);
+  --role-ink-muted: var(--color-slate);
+  --role-ink-2: var(--color-graphite);
+  --role-ink-faint: var(--color-mist-grey);
+  --role-inverse: var(--color-inverse);
+  --role-accent-soft: var(--color-cobalt-wash);
+  --role-accent-muted: var(--color-periwinkle);
+  --role-error: var(--color-error-red);
+  --role-band: var(--color-night);
+  --role-on-band: var(--color-night-ink);
+  --role-band-surface: var(--color-night-surface);
+  --role-band-line: var(--color-night-line);
+  --role-band-ink-soft: var(--color-night-stone);
+  --role-band-accent: var(--color-periwinkle);
+  --role-band-accent-deep: var(--color-pale-cobalt);
+  --role-band-accent-soft: var(--color-night-cobalt);
+}
+:root {
+  --tone-on-band-76-night-700: color-mix(in srgb, var(--role-on-band) 76%, var(--color-night-700));
+  --tone-inverse-10-figma-blue-77-figma-purple: color-mix(in srgb, color-mix(in srgb, var(--role-inverse) 10%, var(--color-figma-blue)) 77%, var(--color-figma-purple));
+  --tone-on-band-80-2-night-300: color-mix(in srgb, var(--role-on-band) 80.2%, var(--color-night-300));
+  --tone-jet-86-5-page: color-mix(in srgb, var(--color-jet) 86.5%, var(--role-page));
+  --tone-jet-80-page: color-mix(in srgb, var(--color-jet) 80%, var(--role-page));
+  --tone-on-band-79-ink-2: color-mix(in srgb, var(--role-on-band) 79%, var(--role-ink-2));
+  --tone-on-band-60-3-ink: color-mix(in srgb, var(--role-on-band) 60.3%, var(--role-ink));
+  --tone-page-a191: rgb(from var(--role-page) r g b / calc(191 / 255));
+  --tone-page-a235: rgb(from var(--role-page) r g b / calc(235 / 255));
+  --tone-ink-92: color-mix(in srgb, var(--role-ink) 92%, transparent);
+  --tone-on-band-84-band-ink-soft: color-mix(in srgb, var(--role-on-band) 84%, var(--role-band-ink-soft));
+  --tone-page-75-night-error: color-mix(in srgb, var(--role-page) 75%, var(--color-night-error));
+  --tone-on-band-80-line: color-mix(in srgb, var(--role-on-band) 80%, var(--role-line));
+  --tone-static-white-60: rgb(from var(--role-on-photo) r g b / calc(153 / 255));
+  --tone-static-white-90: rgb(from var(--role-on-photo) r g b / calc(230 / 255));
+  --tone-static-white-10: rgb(from var(--role-on-photo) r g b / calc(26 / 255));
+  --tone-shadow-a13: rgb(from var(--color-ink) r g b / calc(13 / 255));
+  --tone-shadow-a20: rgb(from var(--color-ink) r g b / calc(20 / 255));
+  --tone-shadow-a31: rgb(from var(--color-ink) r g b / calc(31 / 255));
+  --tone-shadow-a36: rgb(from var(--color-ink) r g b / calc(36 / 255));
+  --tone-shadow-a15: rgb(from var(--color-ink) r g b / calc(15 / 255));
+  --tone-shadow-a26: rgb(from var(--color-ink) r g b / calc(26 / 255));
+  --tone-shadow-a61: rgb(from var(--color-ink) r g b / calc(61 / 255));
+}
+:root {
+  --role-page-outer: var(--role-page);
+}
+:root {
+  --role-page-root: var(--role-page);
+  --role-ink-root: var(--role-ink);
+  --role-surface-root: var(--role-surface);
+  --role-surface-2-root: var(--role-surface-2);
+  --role-line-root: var(--role-line);
+  --role-line-strong-root: var(--role-line-strong);
+  --role-line-dark-root: var(--role-line-dark);
+  --role-ink-soft-root: var(--role-ink-soft);
+  --role-ink-muted-root: var(--role-ink-muted);
+  --role-ink-2-root: var(--role-ink-2);
+  --role-ink-faint-root: var(--role-ink-faint);
+  --role-inverse-root: var(--role-inverse);
+  --role-accent-root: var(--role-accent);
+  --role-accent-deep-root: var(--role-accent-deep);
+  --role-accent-soft-root: var(--role-accent-soft);
+  --role-accent-muted-root: var(--role-accent-muted);
+  --role-error-root: var(--role-error);
+}
+.theme-dark {
+  --role-page: var(--role-band);
+  --role-ink: var(--role-on-band);
+  --role-surface: var(--role-band-surface);
+  --role-surface-2: var(--color-night-100);
+  --role-line: var(--role-band-line);
+  --role-line-strong: var(--color-night-300);
+  --role-line-dark: var(--color-night-400);
+  --role-ink-soft: var(--role-band-ink-soft);
+  --role-ink-muted: var(--color-night-700);
+  --role-ink-2: var(--color-night-800);
+  --role-ink-faint: var(--color-night-500);
+  --role-inverse: var(--color-night-inverse);
+  --role-accent: var(--role-band-accent);
+  --role-accent-deep: var(--role-band-accent-deep);
+  --role-accent-soft: var(--role-band-accent-soft);
+  --role-accent-muted: var(--role-accent-root);
+  --role-error: var(--color-night-error);
+  --tone-inverse-10-figma-blue-77-figma-purple: color-mix(in srgb, color-mix(in srgb, var(--role-inverse) 10%, var(--color-figma-blue)) 77%, var(--color-figma-purple));
+  --tone-jet-86-5-page: color-mix(in srgb, var(--color-jet) 86.5%, var(--role-page));
+  --tone-jet-80-page: color-mix(in srgb, var(--color-jet) 80%, var(--role-page));
+  --tone-on-band-79-ink-2: color-mix(in srgb, var(--role-on-band) 79%, var(--role-ink-2));
+  --tone-on-band-60-3-ink: color-mix(in srgb, var(--role-on-band) 60.3%, var(--role-ink));
+  --tone-page-a191: rgb(from var(--role-page) r g b / calc(191 / 255));
+  --tone-page-a235: rgb(from var(--role-page) r g b / calc(235 / 255));
+  --tone-ink-92: color-mix(in srgb, var(--role-ink) 92%, transparent);
+  --tone-page-75-night-error: color-mix(in srgb, var(--role-page) 75%, var(--color-night-error));
+  --tone-on-band-80-line: color-mix(in srgb, var(--role-on-band) 80%, var(--role-line));
+}
+.theme-light {
+  --role-page: var(--role-page-root);
+  --role-ink: var(--role-ink-root);
+  --role-surface: var(--role-surface-root);
+  --role-surface-2: var(--role-surface-2-root);
+  --role-line: var(--role-line-root);
+  --role-line-strong: var(--role-line-strong-root);
+  --role-line-dark: var(--role-line-dark-root);
+  --role-ink-soft: var(--role-ink-soft-root);
+  --role-ink-muted: var(--role-ink-muted-root);
+  --role-ink-2: var(--role-ink-2-root);
+  --role-ink-faint: var(--role-ink-faint-root);
+  --role-inverse: var(--role-inverse-root);
+  --role-accent: var(--role-accent-root);
+  --role-accent-deep: var(--role-accent-deep-root);
+  --role-accent-soft: var(--role-accent-soft-root);
+  --role-accent-muted: var(--role-accent-muted-root);
+  --role-error: var(--role-error-root);
+  --tone-inverse-10-figma-blue-77-figma-purple: color-mix(in srgb, color-mix(in srgb, var(--role-inverse) 10%, var(--color-figma-blue)) 77%, var(--color-figma-purple));
+  --tone-jet-86-5-page: color-mix(in srgb, var(--color-jet) 86.5%, var(--role-page));
+  --tone-jet-80-page: color-mix(in srgb, var(--color-jet) 80%, var(--role-page));
+  --tone-on-band-79-ink-2: color-mix(in srgb, var(--role-on-band) 79%, var(--role-ink-2));
+  --tone-on-band-60-3-ink: color-mix(in srgb, var(--role-on-band) 60.3%, var(--role-ink));
+  --tone-page-a191: rgb(from var(--role-page) r g b / calc(191 / 255));
+  --tone-page-a235: rgb(from var(--role-page) r g b / calc(235 / 255));
+  --tone-ink-92: color-mix(in srgb, var(--role-ink) 92%, transparent);
+  --tone-page-75-night-error: color-mix(in srgb, var(--role-page) 75%, var(--color-night-error));
+  --tone-on-band-80-line: color-mix(in srgb, var(--role-on-band) 80%, var(--role-line));
+}
+:root {
+  --font-heading: Geist, sans-serif;
+  --font-body: Geist, sans-serif;
+  --font-label: "Geist Mono", sans-serif;
+}
+:root {
+  --scale-headings: 1;
+  --scale-body: 1;
+  --scale-labels: 1;
+  --size-h1: 5rem;
+  --size-h2: 3.5rem;
+  --size-h3: 1.625rem;
+  --size-h4: 1.375rem;
+  --size-h5: 1.125rem;
+  --size-h6: 1rem;
+  --size-body-medium: 1rem;
+  --size-fixed-44-8: 2.8rem;
+  --size-fixed-13: .8125rem;
+  --size-body-large: 1.125rem;
+  --size-body-tiny: .75rem;
+  --size-fixed-20: 1.25rem;
+  --size-fixed-10: .625rem;
+  --size-body-small: .875rem;
+  --size-fixed-18: 1.125rem;
+  --size-fixed-40: 2.5rem;
+  --size-fixed-64: 4rem;
+  --size-fixed-52: 3.25rem;
+  --size-fixed-44: 2.75rem;
+  --size-input: .875rem;
+  --size-fixed-11: .6875rem;
+  --size-fixed-15: .9375rem;
+  --size-fixed-34: 2.125rem;
+  --size-tag-label: .875rem;
+  --size-parent: 1em;
+  --size-fixed-36: 2.25rem;
+  --size-fixed-32: 2rem;
+  --size-fixed-28: 1.75rem;
+  --size-fixed-24: 1.5rem;
+  --size-fixed-48: 3rem;
+  --size-fixed-22: 1.375rem;
+  --size-fixed-19: 1.1875rem;
+  --size-badge: .75rem;
+  --size-38vw: 38vw;
+  --size-2-5rem: 2.5rem;
+  --size-wordmark-fluid: min(35vw, 508px);
+  --leading-body-medium: 155%;
+  --leading-h1: 100%;
+  --leading-h2: 105%;
+  --leading-h3: 120%;
+  --leading-h4: 125%;
+  --leading-h5: 130%;
+  --leading-h6: 135%;
+  --leading-ratio-1-75: 1.75;
+  --leading-body-large: 155%;
+  --leading-badge: 130%;
+  --leading-ratio-1-2: 1.2;
+  --leading-ratio-1-55: 1.55;
+  --leading-ratio-1: 1;
+  --leading-percent-150: 150%;
+  --leading-button-small: 155%;
+  --leading-body-small: 155%;
+  --leading-ratio-1-4: 1.4;
+  --leading-ratio-1-3: 1.3;
+  --leading-ratio-0-8: .8;
+  --leading-ratio-1-5: 1.5;
+  --leading-ratio-1-12: 1.12;
+  --leading-ratio-1-35: 1.35;
+  --leading-ratio-1-1: 1.1;
+  --leading-fixed-16: 16px;
+  --leading-fixed-24: 24px;
+  --leading-ratio-1-25: 1.25;
+  --tracking-tight-1: -.01em;
+  --tracking-tight-0-5: -.005em;
+  --tracking-tight-2: -.02em;
+  --tracking-tight-1-5: -.015em;
+  --tracking-none: 0em;
+  --tracking-wide-8: .08em;
+  --tracking-wide-6: .06em;
+  --tracking-wide-4: .04em;
+  --tracking-tight-3: -.03em;
+  --tracking-tight-6: -.06em;
+  --tracking-tight-0-27-px: -.27px;
+  --tracking-tight-0-24-px: -.24px;
+  --tracking-tight-0-21-px: -.21px;
+  --tracking-wide-0-2-px: .2px;
+  --tracking-tight-0-64-px: -.64px;
+  --tracking-wide-0-22-px: .22px;
+  --tracking-tight-0-85-px: -.85px;
+  --tracking-tight-0-5-px: -.5px;
+  --tracking-tight-1-px: -1px;
+  --tracking-tight-2-px: -2px;
+  --tracking-tight-0-33-px: -.33px;
+  --tracking-wide-0-4-px: .4px;
+  --tracking-tight-1-92-px: -1.92px;
+}
+:root {
+  --container-width: 1380px;
+  --section-spacing: 1;
+  --spacing-1: 1px;
+  --spacing-2: 2px;
+  --spacing-3: 3px;
+  --spacing-4: 4px;
+  --spacing-5: 5px;
+  --spacing-6: 6px;
+  --spacing-8: 8px;
+  --spacing-9: 9px;
+  --spacing-10: 10px;
+  --spacing-12: 12px;
+  --spacing-14: 14px;
+  --spacing-15: 15px;
+  --spacing-16: 16px;
+  --spacing-18: 18px;
+  --spacing-20: 20px;
+  --spacing-22: 22px;
+  --spacing-24: 24px;
+  --spacing-26: 26px;
+  --spacing-28: 28px;
+  --spacing-32: 32px;
+  --spacing-34: 34px;
+  --spacing-40: 40px;
+  --spacing-42: 42px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-60: 60px;
+  --spacing-64: 64px;
+  --spacing-72: 72px;
+  --spacing-78: 78px;
+  --spacing-80: 80px;
+  --spacing-88: 88px;
+  --spacing-104: 104px;
+  --spacing-112: 112px;
+  --spacing-120: 120px;
+  --spacing-140: 140px;
+  --spacing-1rem: 1rem;
+  --spacing-1-5rem: 1.5rem;
+  --spacing-1-25rem: 1.25rem;
+  --spacing-0-5rem: .5rem;
+  --spacing-0-07em: .07em;
+  --spacing-0-05em: .05em;
+}
+@media screen and (max-width: 991px) {
+  :root {
+    --size-h1: 4rem;
+    --size-h2: 2.75rem;
+    --size-h3: 1.5rem;
+  }
+}
+@media screen and (max-width: 767px) {
+  :root {
+    --size-h1: 3.25rem;
+    --size-h2: 2.25rem;
+    --size-h3: 1.375rem;
+    --size-h4: 1.25rem;
+    --size-h5: 1.0625rem;
+    --size-body-large: 1.0625rem;
+    --size-input: 1rem;
+  }
+}
+@media screen and (max-width: 479px) {
+  :root {
+    --size-h1: 2.75rem;
+    --size-h2: 2.125rem;
+    --size-h3: 1.375rem;
+    --size-h4: 1.25rem;
+    --size-h5: 1.0625rem;
+    --size-body-large: 1.0625rem;
+    --size-input: 1rem;
+    --size-tag-label: .75rem;
+  }
+}
+:root {
+  --radius-card: 24px;
+  --radius-button: 999px;
+  --radius-1: calc(var(--radius-card) * 1 / 24);
+  --radius-4: calc(var(--radius-card) * 4 / 24);
+  --radius-6: calc(var(--radius-card) * 6 / 24);
+  --radius-7: calc(var(--radius-card) * 7 / 24);
+  --radius-8: calc(var(--radius-card) * 8 / 24);
+  --radius-10: calc(var(--radius-card) * 10 / 24);
+  --radius-12: calc(var(--radius-card) * 12 / 24);
+  --radius-14: calc(var(--radius-card) * 14 / 24);
+  --radius-16: calc(var(--radius-card) * 16 / 24);
+  --radius-20: calc(var(--radius-card) * 20 / 24);
+}
+:root {
+  --shadow-2: 0 4px 16px var(--tone-shadow-a13);
+  --shadow-3: 0 1px 3px var(--tone-shadow-a20);
+  --shadow-4: 0 16px 40px var(--tone-shadow-a20);
+  --shadow-5: 0 12px 32px var(--tone-shadow-a31);
+  --shadow-6: 0 8px 24px var(--tone-shadow-a20);
+  --shadow-7: 0 16px 40px var(--tone-shadow-a36);
+  --shadow-8: 0 8px 24px var(--tone-shadow-a15);
+  --shadow-9: 0 2px 6px var(--tone-shadow-a15), 0 16px 40px var(--tone-shadow-a26);
+  --shadow-13: 0 24px 60px -24px var(--tone-shadow-a61);
+  --focus-ring: var(--role-accent);
+}
+:root {
+  --motion-fast: .2s;
+  --motion-base: .3s;
+  --motion-slow: .6s;
+  --ease-1: cubic-bezier(.215, .61, .355, 1);
+  --ease-2: cubic-bezier(.22,.61,.36,1);
+}

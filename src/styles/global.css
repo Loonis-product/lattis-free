@@ -1,0 +1,15 @@
+/* Text rendering, focus outline, small helpers */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+*[tabindex]:focus-visible,
+  input[type="file"]:focus-visible {
+   outline: 0.125rem solid var(--focus-ring);
+   outline-offset: 0.125rem;
+}

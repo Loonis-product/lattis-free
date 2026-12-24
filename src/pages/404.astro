@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | Lattis" description="This page does not exist." page="not-found">
+  <section class="missing">
+    <div class="padding-global">
+      <div class="container-default">
+        <h1 class="heading-style-h2">This page <span class="heading-accent">does not exist.</span></h1>
+        <p class="text-size-large">The link may be old, or the address has a typo.</p>
+        <div class="button-group"><a href="/" class="button w-button">Go to the home page</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .missing { padding: 12rem 0 10rem; }
+  .missing p { margin: 1.25rem 0 2rem; color: var(--role-ink-muted); }
+</style>

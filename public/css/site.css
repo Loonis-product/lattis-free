@@ -1,0 +1,33 @@
+/* Small additions */
+:where(img[width][height]){height:auto}
+:where(img[data-lx-autosize]){width:auto;height:auto}
+html.lx-motion [animate="fade-up"],
+html.lx-motion [animate="heading-reveal"],
+html.lx-motion [animate="stagger"],
+html.lx-motion [animate="image-reveal"],
+html.lx-motion [animate="rule-draw"],
+html.lx-motion [animate="bar-grow"],
+html.lx-motion [animate="bar-segments"] { opacity: 0; }
+html:not(.lx-ix) [class*="_card"] img { transition: transform var(--motion-slow) var(--ease-2); }
+html:not(.lx-ix) [class*="_card"]:hover img:not([class*="icon"]) { transform: scale(1.04); }
+.lx-lightbox { position: fixed; inset: 0; z-index: 9999; background: var(--tone-ink-92); display: flex; align-items: center; justify-content: center; }
+.lx-lightbox img { max-width: 86vw; max-height: 86vh; object-fit: contain; border-radius: var(--radius-8); }
+.lx-lightbox button { position: absolute; background: none; border: 0; color: var(--role-page); font-size: calc(var(--size-2-5rem) * var(--scale-headings)); cursor: pointer; padding: var(--spacing-1rem); line-height: var(--leading-ratio-1); }
+.lx-lb-close { top: 1rem; right: 1rem; }
+.lx-lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.lx-lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.lx-nav-added { white-space: nowrap; }
+.nav_logo > img, .footer_logo > img { border-radius: 0; width: auto; height: 25px; max-width: none; }
+/* the logo in dark mode */
+.theme-dark img[src$="/images/Lattis-logo.svg"] { filter: invert(1); }
+/* icons in dark mode: light squares, the blue stays blue */
+.theme-dark .feature-row_icon, .theme-dark .security-cell_icon { filter: invert(1) hue-rotate(180deg); }
+/* the code sample keeps its height when the columns stack */
+@media (max-width: 991px) { .h1-dev_code-card { flex: none; } }
+/* the product pictures keep their height on a phone */
+@media (max-width: 767px) { .h1-product_visuals { flex: none; } }
+/* a short page is dark down to the bottom in dark mode */
+.page-wrapper { min-height: 100vh; }
+/* the company name as text, when there is no logo yet: <div class="name-logo">Name</div> */
+.name-logo { color: var(--role-ink); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 500; line-height: 25px; white-space: nowrap; }
+.footer_input:focus-visible { outline: 0.125rem solid var(--focus-ring); outline-offset: 0.125rem; }

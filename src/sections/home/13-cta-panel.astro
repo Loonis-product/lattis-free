@@ -1,0 +1,19 @@
+---
+const { lx = {} } = Astro.props;
+---
+<section animate="image-reveal" class="cta-panel theme-dark" data-motion="c-zoom" data-section="home/13-cta-panel" {...lx}><img data-decorative src="/images/cta.webp" loading="lazy" alt="" sizes="(max-width: 2000px) 100vw, 2000px" srcset="/images/cta-p-500.webp 500w, /images/cta-p-800.webp 800w, /images/cta-p-1080.webp 1080w, /images/cta-p-1600.webp 1600w, /images/cta-p-2000.webp 2000w, /images/cta.webp 2000w" class="cta-panel_image" width="2000" height="1611" />
+        <div class="padding-global">
+          <div class="container-default">
+            <div class="cta-panel_content">
+              <h2 animate="heading-reveal" class="heading-style-h2 cta-panel_heading">Start with 1M free tokens.</h2>
+              <p animate="fade-up" class="text-size-large cta-panel_text" data-motion="c-lead">No card required. Production keys in two minutes.</p>
+              <div animate="fade-up" class="button-group cta-panel_buttons" data-motion="c-cta">
+                <a href="/full-template" class="button w-inline-block">
+                  <div>Get API key</div>
+                </a>
+                <a href="/full-template" class="button is-alternative w-button">Talk to sales</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

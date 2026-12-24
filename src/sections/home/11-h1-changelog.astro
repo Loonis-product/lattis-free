@@ -1,0 +1,66 @@
+---
+const { lx = {} } = Astro.props;
+---
+<section id="changelog" class="h1-changelog" data-section="home/11-h1-changelog" {...lx}>
+        <div aria-hidden="true" class="section-rails"></div>
+        <div class="padding-global">
+          <div class="container-default">
+            <div class="h1-section-head">
+              <h2 animate="heading-reveal" class="heading-style-section">Shipped this month.</h2>
+              <div animate="fade-up" class="button-group h1-changelog_head-cta" data-motion="c-cta">
+                <a href="/full-template" class="button is-secondary is-small w-button">Full changelog</a>
+              </div>
+            </div>
+            <div class="h1-changelog_body">
+              <div animate="stagger" data-cms="releases" class="h1-changelog_releases" data-motion="c-rows">
+                <a href="/full-template" class="release-row w-inline-block">
+                  <div class="release-row_date">OCT 2</div>
+                  <div class="release-row_main">
+                    <div class="release-row_tag">NEW · AGENTS · V2.4</div>
+                    <div class="release-row_title">Streaming tool calls</div>
+                  </div>
+                  <div class="release-row_arrow">→</div>
+                </a>
+                <a href="/full-template" class="release-row w-inline-block">
+                  <div class="release-row_date">SEP 18</div>
+                  <div class="release-row_main">
+                    <div class="release-row_tag">NEW · EVALS · V2.3</div>
+                    <div class="release-row_title">CI gate for pull requests</div>
+                  </div>
+                  <div class="release-row_arrow">→</div>
+                </a>
+                <a href="/full-template" class="release-row w-inline-block">
+                  <div class="release-row_date">SEP 4</div>
+                  <div class="release-row_main">
+                    <div class="release-row_tag">IMPROVED · INFERENCE · V2.2</div>
+                    <div class="release-row_title">Semantic cache, second generation</div>
+                  </div>
+                  <div class="release-row_arrow">→</div>
+                </a>
+                <a href="/full-template" class="release-row w-inline-block">
+                  <div class="release-row_date">AUG 21</div>
+                  <div class="release-row_main">
+                    <div class="release-row_tag">NEW · PLATFORM · V2.1</div>
+                    <div class="release-row_title">Regions: Frankfurt and Singapore</div>
+                  </div>
+                  <div class="release-row_arrow">→</div>
+                </a>
+              </div>
+              <div animate="stagger" data-cms="articles" class="h1-changelog_articles" data-motion="c-cards">
+                <a href="/full-template" class="h1-changelog_article w-inline-block"><img src="/images/article-engineering.webp" loading="lazy" sizes="(max-width: 2000px) 100vw, 2000px" srcset="/images/article-engineering-p-500.webp 500w, /images/article-engineering-p-800.webp 800w, /images/article-engineering-p-1080.webp 1080w, /images/article-engineering-p-1600.webp 1600w, /images/article-engineering-p-2000.webp 2000w, /images/article-engineering.webp 2000w" alt="Cobalt Pixel Bloom cover for the article Why we route on quality, not price" class="h1-changelog_cover" width="2000" height="1116" />
+                  <div class="h1-changelog_article-body">
+                    <div class="h1-changelog_meta">ENGINEERING · SEP 30</div>
+                    <h3 class="h1-changelog_article-title">Why we route on quality, not price</h3>
+                  </div>
+                </a>
+                <a href="/full-template" class="h1-changelog_article w-inline-block"><img src="/images/article-research.webp" loading="lazy" sizes="(max-width: 2000px) 100vw, 2000px" srcset="/images/article-research-p-500.webp 500w, /images/article-research-p-800.webp 800w, /images/article-research-p-1080.webp 1080w, /images/article-research-p-1600.webp 1600w, /images/article-research-p-2000.webp 2000w, /images/article-research.webp 2000w" alt="Grey and cobalt Pixel Bloom cover for the article Compressing production traces for agent replays" class="h1-changelog_cover" width="2000" height="1116" />
+                  <div class="h1-changelog_article-body">
+                    <div class="h1-changelog_meta">RESEARCH · SEP 16</div>
+                    <h3 class="h1-changelog_article-title">Compressing production traces for agent replays</h3>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

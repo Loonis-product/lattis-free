@@ -1,0 +1,93 @@
+---
+const { lx = {} } = Astro.props;
+---
+<section id="questions" class="h1-questions" data-section="home/12-h1-questions" {...lx}>
+        <div aria-hidden="true" class="section-rails"></div>
+        <div class="padding-global">
+          <div class="container-default">
+            <div class="h1-questions_layout">
+              <div class="h1-questions_intro">
+                <h2 animate="heading-reveal" class="heading-style-section">Questions, <span class="heading-accent">answered.</span></h2>
+                <p animate="fade-up" class="text-size-small h1-questions_text" data-motion="c-lead">The docs go deeper, or ask a solutions engineer.</p>
+                <div animate="fade-up" class="button-group h1-questions_cta" data-motion="c-cta">
+                  <a href="/full-template" class="button is-secondary is-small w-button">Read the docs</a>
+                </div>
+              </div>
+              <div animate="stagger" data-interaction="faq" class="h1-questions_list" data-motion="c-rows">
+                <div data-wf--faq-item--variant="open" data-wf-component-id="c400833c-5274-f86f-8cd1-fd408efdcd67" data-wf-variant-state="db19700f-73d1-fc0c-5215-ed03fd1423b1" class="faq-item">
+                  <div data-interaction="faq-toggle" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd69&quot;],[&quot;6017de58-6e42-7796-36d4-8b1ddddd3e0d&quot;]]]" class="faq-item_question">
+                    <h3 class="heading-style-h4 is-faq">Is my data used to train models?</h3>
+                    <div data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;a3770b91-230f-731c-a1a1-6549f25b665d&quot;],[&quot;6017de58-6e42-7796-36d4-8b1ddddd3e0d&quot;]]]" class="faq-item_toggle w-variant-db19700f-73d1-fc0c-5215-ed03fd1423b1">
+                      <div class="faq-item_bar"></div>
+                      <div class="faq-item_bar is-vertical"></div>
+                    </div><button type="button" aria-label="Is my data used to train models?" class="faq-item_button"></button>
+                  </div>
+                  <div data-interaction="faq-answer" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd6d&quot;],[&quot;6017de58-6e42-7796-36d4-8b1ddddd3e0d&quot;]]]" class="faq-item_answer w-variant-db19700f-73d1-fc0c-5215-ed03fd1423b1">
+                    <p class="faq-item_text">No. Prompts, outputs and traces are never used to train models, ours or any provider’s. Traces are kept 30 days by default, configurable down to zero.</p>
+                  </div>
+                </div>
+                <div data-wf--faq-item--variant="base" data-wf-component-id="c400833c-5274-f86f-8cd1-fd408efdcd67" data-wf-variant-state="base" class="faq-item">
+                  <div data-interaction="faq-toggle" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd69&quot;],[&quot;6b6321b1-da08-ed1c-73ab-f25ced5d3a86&quot;]]]" class="faq-item_question">
+                    <h3 class="heading-style-h4 is-faq">Which models can I use?</h3>
+                    <div data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;a3770b91-230f-731c-a1a1-6549f25b665d&quot;],[&quot;6b6321b1-da08-ed1c-73ab-f25ced5d3a86&quot;]]]" class="faq-item_toggle">
+                      <div class="faq-item_bar"></div>
+                      <div class="faq-item_bar is-vertical"></div>
+                    </div><button type="button" aria-label="Which models can I use?" class="faq-item_button"></button>
+                  </div>
+                  <div data-interaction="faq-answer" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd6d&quot;],[&quot;6b6321b1-da08-ed1c-73ab-f25ced5d3a86&quot;]]]" class="faq-item_answer">
+                    <p class="faq-item_text">140+ open and proprietary models behind one endpoint, plus your own fine-tunes.</p>
+                  </div>
+                </div>
+                <div data-wf--faq-item--variant="base" data-wf-component-id="c400833c-5274-f86f-8cd1-fd408efdcd67" data-wf-variant-state="base" class="faq-item">
+                  <div data-interaction="faq-toggle" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd69&quot;],[&quot;4ae5fc62-6dbe-4db6-b1f1-7b551435192d&quot;]]]" class="faq-item_question">
+                    <h3 class="heading-style-h4 is-faq">What counts as a routed token?</h3>
+                    <div data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;a3770b91-230f-731c-a1a1-6549f25b665d&quot;],[&quot;4ae5fc62-6dbe-4db6-b1f1-7b551435192d&quot;]]]" class="faq-item_toggle">
+                      <div class="faq-item_bar"></div>
+                      <div class="faq-item_bar is-vertical"></div>
+                    </div><button type="button" aria-label="What counts as a routed token?" class="faq-item_button"></button>
+                  </div>
+                  <div data-interaction="faq-answer" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd6d&quot;],[&quot;4ae5fc62-6dbe-4db6-b1f1-7b551435192d&quot;]]]" class="faq-item_answer">
+                    <p class="faq-item_text">Input and output tokens, billed at the rate of the model that served the request. Routing itself is free.</p>
+                  </div>
+                </div>
+                <div data-wf--faq-item--variant="base" data-wf-component-id="c400833c-5274-f86f-8cd1-fd408efdcd67" data-wf-variant-state="base" class="faq-item">
+                  <div data-interaction="faq-toggle" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd69&quot;],[&quot;065d70a1-d576-6ca9-23ff-c575211bf6dc&quot;]]]" class="faq-item_question">
+                    <h3 class="heading-style-h4 is-faq">Can I set a spend limit?</h3>
+                    <div data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;a3770b91-230f-731c-a1a1-6549f25b665d&quot;],[&quot;065d70a1-d576-6ca9-23ff-c575211bf6dc&quot;]]]" class="faq-item_toggle">
+                      <div class="faq-item_bar"></div>
+                      <div class="faq-item_bar is-vertical"></div>
+                    </div><button type="button" aria-label="Can I set a spend limit?" class="faq-item_button"></button>
+                  </div>
+                  <div data-interaction="faq-answer" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd6d&quot;],[&quot;065d70a1-d576-6ca9-23ff-c575211bf6dc&quot;]]]" class="faq-item_answer">
+                    <p class="faq-item_text">Yes, per key and per agent. Requests stop at the limit, and nothing is billed beyond it.</p>
+                  </div>
+                </div>
+                <div data-wf--faq-item--variant="base" data-wf-component-id="c400833c-5274-f86f-8cd1-fd408efdcd67" data-wf-variant-state="base" class="faq-item">
+                  <div data-interaction="faq-toggle" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd69&quot;],[&quot;4db12a7a-802d-9933-d3c6-7e362a5eb1b9&quot;]]]" class="faq-item_question">
+                    <h3 class="heading-style-h4 is-faq">What happens when a provider has an outage?</h3>
+                    <div data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;a3770b91-230f-731c-a1a1-6549f25b665d&quot;],[&quot;4db12a7a-802d-9933-d3c6-7e362a5eb1b9&quot;]]]" class="faq-item_toggle">
+                      <div class="faq-item_bar"></div>
+                      <div class="faq-item_bar is-vertical"></div>
+                    </div><button type="button" aria-label="What happens when a provider has an outage?" class="faq-item_button"></button>
+                  </div>
+                  <div data-interaction="faq-answer" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd6d&quot;],[&quot;4db12a7a-802d-9933-d3c6-7e362a5eb1b9&quot;]]]" class="faq-item_answer">
+                    <p class="faq-item_text">Traffic moves to the next model in under 50 ms, with no code changes.</p>
+                  </div>
+                </div>
+                <div data-wf--faq-item--variant="base" data-wf-component-id="c400833c-5274-f86f-8cd1-fd408efdcd67" data-wf-variant-state="base" class="faq-item">
+                  <div data-interaction="faq-toggle" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd69&quot;],[&quot;71ef12f4-a2e4-0cbe-4351-42e70c6306a8&quot;]]]" class="faq-item_question">
+                    <h3 class="heading-style-h4 is-faq">Is there a startup program?</h3>
+                    <div data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;a3770b91-230f-731c-a1a1-6549f25b665d&quot;],[&quot;71ef12f4-a2e4-0cbe-4351-42e70c6306a8&quot;]]]" class="faq-item_toggle">
+                      <div class="faq-item_bar"></div>
+                      <div class="faq-item_bar is-vertical"></div>
+                    </div><button type="button" aria-label="Is there a startup program?" class="faq-item_button"></button>
+                  </div>
+                  <div data-interaction="faq-answer" data-wf-target="[[[&quot;c400833c-5274-f86f-8cd1-fd408efdcd67&quot;,&quot;c400833c-5274-f86f-8cd1-fd408efdcd6d&quot;],[&quot;71ef12f4-a2e4-0cbe-4351-42e70c6306a8&quot;]]]" class="faq-item_answer">
+                    <p class="faq-item_text">Teams under two years old with less than $5M raised get Team free for 12 months.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

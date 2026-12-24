@@ -1,0 +1,75 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+// color roles and tokens, then your brand
+import '../design-system/theme.css';
+import '../design-system/variables.css';
+import '../styles/global.css';
+import '../styles/brand.css';
+import siteConfig from '../site.config.json';
+const { title, description = '', page: pageKey = '' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en" data-page={pageKey}>
+<head>
+  <meta charset="utf-8" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="lx-form-endpoint" content={siteConfig.formEndpoint || ''} data-demo={siteConfig.formDemo ? 'true' : 'false'} />
+  <link rel="stylesheet" href="/css/normalize.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/lattis.css" />
+  <link rel="stylesheet" href="/css/site.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800;900&amp;family=Geist+Mono:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
+  <link rel="icon" href="/images/favicon.png" type="image/png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="/images/favicon-dark.png" type="image/png" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/images/favicon-48.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/images/webclip-180.png" />
+  <link rel="icon" href="/images/webclip-192.png" type="image/png" />
+  <link rel="icon" href="/images/webclip.png" type="image/png" />
+  <style is:inline data-lx-wait>html.lx-wait body{visibility:hidden}</style>
+  <script is:inline>
+    (function (d) {
+      d.className += ' w-mod-js' + (('ontouchstart' in window) ? ' w-mod-touch' : '');
+      // The page shows once its fonts are in (at most about 1 s), then js/site.js animates it in.
+      // If the motion scripts never run, everything shows 2 s later.
+      var ready = false, wait = [];
+      d.classList.add('lx-wait');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('lx-motion');
+      window.lxReady = function (fn) { if (ready) fn(); else wait.push(fn); };
+      function go() {
+        if (ready) return;
+        ready = true;
+        d.classList.remove('lx-wait');
+        wait.splice(0).forEach(function (fn) { try { fn(); } catch (e) { setTimeout(function () { throw e; }); } });
+        setTimeout(function () { d.classList.remove('lx-motion'); }, 2000);
+      }
+      setTimeout(go, 1000);
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!document.fonts || !document.body) return go();
+        void document.body.offsetHeight;
+        document.fonts.ready.then(go, go);
+      });
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <div class="page-wrapper">
+    <Nav />
+    <main class="main-wrapper">
+      <slot />
+    </main>
+    <Footer />
+  </div>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script is:inline src="/js/motion.js"></script>
+  <script is:inline src="/js/site.js"></script>
+</body>
+</html>

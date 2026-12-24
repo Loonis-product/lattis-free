@@ -1,0 +1,73 @@
+---
+const { lx = {} } = Astro.props;
+---
+<section id="inference" class="h1-inference" data-section="home/05-h1-inference" {...lx}>
+        <div aria-hidden="true" class="section-rails"></div>
+        <div class="padding-global">
+          <div class="container-default">
+            <div class="h1-product_split">
+              <div class="h1-product_copy">
+                <p animate="fade-up" class="text-size-small h1-product_kicker" data-motion="c-eyebrow">Lattis Inference</p>
+                <h2 animate="heading-reveal" class="heading-style-section">Serve any model <span class="heading-accent">behind one API.</span></h2>
+                <p animate="fade-up" class="text-size-large h1-product_lead" data-motion="c-lead">140+ open and proprietary models, routed per request for quality, latency and cost. Swap models with a string and keep your code.</p>
+                <div animate="fade-up" class="button-group h1-product_cta" data-motion="c-cta">
+                  <a href="/full-template" class="button w-inline-block">
+                    <div>Explore Inference</div>
+                  </a>
+                </div>
+                <div animate="stagger" class="h1-product_features" data-motion="c-rows">
+                  <div class="feature-row">
+                    <div class="feature-row_tile"><img data-decorative src="/images/icon-cache.svg" loading="lazy" alt="" class="feature-row_icon" width="24" height="24" /></div>
+                    <div class="feature-row_text">
+                      <h3 class="feature-row_title">Caching</h3>
+                      <p class="text-size-small feature-row_desc">Semantic and exact caches cut repeat cost by up to 70%.</p>
+                    </div>
+                  </div>
+                  <div class="feature-row">
+                    <div class="feature-row_tile"><img data-decorative src="/images/icon-streaming.svg" loading="lazy" alt="" class="feature-row_icon" width="24" height="24" /></div>
+                    <div class="feature-row_text">
+                      <h3 class="feature-row_title">Streaming</h3>
+                      <p class="text-size-small feature-row_desc">Text, audio and vision streams through one interface.</p>
+                    </div>
+                  </div>
+                  <div class="feature-row">
+                    <div class="feature-row_tile"><img data-decorative src="/images/icon-regions.svg" loading="lazy" alt="" class="feature-row_icon" width="24" height="24" /></div>
+                    <div class="feature-row_text">
+                      <h3 class="feature-row_title">Regions</h3>
+                      <p class="text-size-small feature-row_desc">11 regions with data residency pinned per API key.</p>
+                    </div>
+                  </div>
+                </div>
+                <a animate="fade-up" href="/full-template" class="h1-product_customer w-inline-block" data-motion="c-fade"><img data-decorative src="/images/article-research.webp" loading="lazy" sizes="(max-width: 2000px) 100vw, 2000px" srcset="/images/article-research-p-500.webp 500w, /images/article-research-p-800.webp 800w, /images/article-research-p-1080.webp 1080w, /images/article-research-p-1600.webp 1600w, /images/article-research-p-2000.webp 2000w, /images/article-research.webp 2000w" alt="" class="h1-product_logo" width="2000" height="1116" />
+                  <div class="h1-product_customer-text">
+                    <div class="h1-product_customer-name">Parcelmere</div>
+                    <p class="text-size-small h1-product_customer-desc">Handled Black Friday at 9x normal traffic on routed inference.</p>
+                  </div>
+                </a>
+              </div>
+              <div animate="image-reveal" class="h1-product_visuals" data-motion="c-media-set">
+                <div class="h1-product_image-card theme-light"><img src="/images/inference.webp" loading="lazy" sizes="(max-width: 2000px) 100vw, 2000px" srcset="/images/inference-p-500.webp 500w, /images/inference-p-800.webp 800w, /images/inference-p-1080.webp 1080w, /images/inference-p-1600.webp 1600w, /images/inference-p-2000.webp 2000w, /images/inference.webp 2000w" alt="Cobalt and cream Pixel Bloom lattice" class="h1-product_image" width="2000" height="1116" />
+                  <div class="h1-product_tile"><img src="/images/ui-home-1-model-routing.webp" loading="lazy" sizes="(max-width: 640px) 100vw, 640px" srcset="/images/ui-home-1-model-routing-p-500.webp 500w, /images/ui-home-1-model-routing.webp 640w" alt="Model routing panel: model-large 62%, model-fast 28%, model-open 10%, p50 latency 38 ms" class="h1-product_tile-image" width="640" height="416" /></div>
+                  <div class="h1-product_fade"></div>
+                  <div class="h1-product_caption">
+                    <div class="text-size-small h1-product_caption-label">Smart routing</div>
+                    <p class="text-size-medium h1-product_caption-text">Send each request to the cheapest model that passes your quality bar.</p>
+                  </div>
+                </div>
+                <div class="lottie-card">
+                  <div class="lottie-card_lottie">
+                    <div>
+                      <div class="lottie-fill is-lottie-light" data-w-id="af262ade-b27e-9e44-87db-0aaa63f4e812" data-animation-type="lottie" data-src="/lottie/lattis-inference-route.json" data-loop="1" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="0" data-duration="0" data-loading="lazy"></div>
+                      <div class="lottie-theme-dark" data-w-id="4d595a3c-9d44-17c1-8bd3-eab9c176e639" data-animation-type="lottie" data-src="/lottie/lattis-inference-route-dark.json" data-loop="1" data-direction="1" data-autoplay="1" data-is-ix2-target="0" data-renderer="svg" data-default-duration="0" data-duration="0" data-loading="lazy"></div>
+                    </div>
+                  </div>
+                  <div class="lottie-card_caption">
+                    <div class="text-size-small lottie-card_label">Fallbacks</div>
+                    <p class="text-size-medium lottie-card_text">When a provider fails, traffic moves to the next model in under 50 ms.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>

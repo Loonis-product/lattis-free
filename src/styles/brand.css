@@ -1,0 +1,23 @@
+/* Your brand. This file loads last, so it wins over the design system. */
+
+/* 1. Accent color. Run: npm run recolor -- "#0b6e4f"
+      It fills this part and changes the icons and pictures too. Values set by hand change only links and text. */
+/* accent:start */
+/* accent:end */
+
+/* 2. Fonts. Load your font in src/layouts/Base.astro first. */
+/*
+:root {
+  --font-heading: "Your Font", sans-serif;
+  --font-body: "Your Font", sans-serif;
+}
+*/
+
+/* 3. The big name at the bottom of the page. Its size fits the 6 letters of "Lattis".
+      For another name use about 200 divided by its number of letters: 11 letters is 18vw. */
+/*
+:root {
+  --size-wordmark-fluid: min(18vw, 260px);
+  --size-38vw: 18vw;
+}
+*/
