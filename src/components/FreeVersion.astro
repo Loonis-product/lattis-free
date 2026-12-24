@@ -2,6 +2,10 @@
 // Says that this is the free version: a strip above the footer and a small label in the corner.
 // It is not part of your website. To remove it, delete this file and its two lines in src/layouts/Base.astro.
 const { badge = true } = Astro.props;
+const rows = [
+  ['Works with', [['claude', 'Claude'], ['chatgpt', 'ChatGPT'], ['cursor', 'Cursor'], ['codex', 'Codex'], ['claude-code', 'Claude Code'], ['lovable', 'Lovable'], ['grok', 'Grok']]],
+  ['Available in', [['code', 'Code'], ['figma', 'Figma'], ['visual', 'Webflow']]],
+];
 ---
 <section class="free-strip" aria-label="About this free version">
   <div class="padding-global">
@@ -13,10 +17,15 @@ const { badge = true } = Astro.props;
           <img src="/images/full-template/docs.webp" alt="" width="960" height="667" loading="lazy" />
         </div>
         <div class="free-strip_text">
-          <h2>That was the free demo, 1 page of 14</h2>
-          <p>Your visitors will also ask about the product, the price and security. The full Lattis has a page for each.</p>
+          <h2>Free demo, 1 page of 14</h2>
+          <p>The full version adds products, pricing, docs, security and customers, in the same design.</p>
         </div>
         <a href="/full-template" class="button w-button">See the other 13 pages</a>
+        <div class="free-strip_facts">
+          {rows.map(([label, items]) => (
+            <div><p>{label}</p><ul>{items.map(([file, name]) => <li><i style={`--logo: url(/images/full-template/logos/${file}.svg)`}></i>{name}</li>)}</ul></div>
+          ))}
+        </div>
       </div>
     </div>
   </div>
@@ -29,7 +38,7 @@ const { badge = true } = Astro.props;
 )}
 <style>
   .free-strip { padding: 6rem 0; }
-  .free-strip_card { display: flex; align-items: center; gap: 2rem; padding: 1.5rem 2rem 1.5rem 1.5rem; border-radius: 1.5rem; background: var(--role-surface-2); }
+  .free-strip_card { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; padding: 2rem; border-radius: 1.5rem; background: var(--role-surface-2); }
   .free-strip_pictures { position: relative; flex: none; width: 13rem; height: 6.5rem; }
   .free-strip_pictures img { position: absolute; top: 0.4rem; width: 8.2rem; height: auto; border: 1px solid var(--role-line); border-radius: 0.6rem; box-shadow: 0 0.5rem 1.25rem rgb(0 0 0 / 10%); transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .free-strip_pictures img:nth-child(1) { left: 0; transform: rotate(-4deg); }
@@ -37,7 +46,12 @@ const { badge = true } = Astro.props;
   .free-strip_pictures img:nth-child(3) { left: 4.8rem; transform: rotate(4deg); }
   .free-strip_card:hover img:nth-child(1) { transform: rotate(-7deg) translateX(-0.35rem); }
   .free-strip_card:hover img:nth-child(3) { transform: rotate(7deg) translateX(0.35rem); }
-  .free-strip_text { flex: 1; }
+  .free-strip_text { flex: 1 1 18rem; }
+  .free-strip_facts { display: flex; flex: 0 0 100%; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--role-line); }
+  .free-strip_facts p { margin: 0 0 0.6rem; font-size: 0.8125rem; line-height: 1.4; color: var(--role-ink-muted); }
+  .free-strip_facts ul { display: flex; flex-wrap: wrap; gap: 0.6rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .free-strip_facts li { display: flex; align-items: center; gap: 0.45rem; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--role-ink); }
+  .free-strip_facts i { width: 1.0625rem; height: 1.0625rem; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
   .free-strip_text h2 { margin: 0 0 0.35rem; font-family: var(--font-heading); font-size: 1.375rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; color: var(--role-ink); }
   .free-strip_text p { margin: 0; max-width: 32rem; font-size: 0.9375rem; line-height: 1.5; color: var(--role-ink-muted); }
   .free-badge { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 90; display: flex; align-items: stretch; border: 1px solid var(--role-line); border-radius: 1rem; background: var(--role-surface); box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 22%); overflow: hidden; }
@@ -51,6 +65,7 @@ const { badge = true } = Astro.props;
   .free-badge :focus-visible { outline: 0.125rem solid var(--role-accent); outline-offset: -0.25rem; border-radius: 0.75rem; }
   @media (max-width: 767px) {
     .free-strip { padding: 4rem 0; }
+    .free-strip_text { flex: none; }
     .free-strip_card { flex-direction: column; align-items: flex-start; gap: 1.25rem; padding: 1.5rem; }
     .free-strip_card .button { width: 100%; }
     .free-badge { right: 0.75rem; bottom: 0.75rem; }
